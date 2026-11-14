@@ -7,6 +7,7 @@ export const navLinks: NavLink[] = [
   { label: 'プロダクト', en: 'PRODUCTS', href: '#products' },
   { label: '会社概要', en: 'COMPANY', href: '#company' },
   { label: 'ニュース', en: 'NEWS', href: '#news' },
+  { label: '記事', en: 'ARTICLES', href: '/articles' },
 ];
 
 export type HeroStat = { n: string; l: string };
@@ -157,6 +158,14 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
+    date: '2026.11.14',
+    cat: 'ARTICLE',
+    title: '記事「個人開発者のための毎日のセキュリティ点検ガイド」を公開しました',
+    catColor: 'var(--pink)',
+    catBg: 'rgba(224,81,138,.12)',
+    href: '/articles/daily-security-check',
+  },
+  {
     date: '2026.10.09',
     cat: 'COMPANY',
     title: 'お問い合わせ窓口をWebフォームに一本化しました',
@@ -207,6 +216,7 @@ export const footerCols: FooterCol[] = [
   {
     title: 'COMPANY',
     links: [
+      { label: '記事', href: '/articles' },
       { label: '私たちについて', href: '/#about' },
       { label: '会社概要', href: '/#company' },
       { label: 'ニュース', href: '/#news' },
