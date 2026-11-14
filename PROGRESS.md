@@ -1,108 +1,73 @@
-# 合同会社D（D LLC）コーポレートサイト — 作業履歴・引き継ぎ書
+# 合同会社D（D LLC）公式サイト — 作業履歴・引き継ぎ書
 
-最終更新: 2026-08-03 ／ 状態: **Vercelデプロイ済み・法人格を合同会社に変更**
+最終更新: 2026-11-14 ／ 本番: https://www.d-llc.net（Vercel・Root Directory = `site`）
 
-> 2026-08-03: 法人形態を株式会社→**合同会社D（D LLC）**に変更。`site/` 内の表記を全置換済み
-> （会社名・代表者肩書「代表社員」・メタデータ・ヘッダー/フッター/Hero/Mission）。法人設立は未了のため代表者名・所在地は引き続きプレースホルダ。
->
-> 2026-08-03 (2): プロダクト構成を更新。**D-market → ゴリラ予想**（g-yoso.com）に改名、
-> **ガチャパ**（gacha-pa.com・オンラインガチャ・紫 `#8f5cf0`）を6番目として追加、全プロダクトに本番URLを設定
-> （d-swipe.com / dlogicai.in / academy.dlogicai.in / to-gel.com）。Logo に G モノグラム追加（ゴリラ予想・ガチャパ用）。
+---
+
+## 方針（2026-11-14 決定）
+
+単なる会社案内ではなく、**AI個人開発者向けの情報メディア＋将来のスクール**へ拡張する。
+
+- **記事**: 執筆はすべて Claude、ネタはオーナーが指示する。
+  カテゴリは 5つ: ①競馬AI ②個人開発 ③オープンソース ④AIニュース ⑤セキュリティ
+- **メルマガ登録で記事の続きを読める形にする**: 冒頭（2〜3割）は誰でも読める（SEO用）。続きは登録して確認メールのリンクを踏むと読める。
+- **新しい記事を公開したら、登録者全員に記事URLを自動配信**する
+- **導線**: 記事の最後とメールの末尾からお問い合わせへ誘導する
+- 将来の追加: OSS集（`/oss`）、「目指す個人開発」診断（`/shindan`）、スクール導線
+
+## ロードマップ
+
+| 段階 | 内容 | 状態 |
+|---|---|---|
+| 0. 整理 | アプリの現状確認と表示修正、プライバシーポリシー作成 | ✅ 2026-11-14 |
+| 1. 基盤 | 記事ページ（MDX）・5カテゴリ・メルマガ（Supabase＋Resend）・続きを読める仕組み・自動配信・配信停止 | 未着手（**各サービスのアカウント作成が必要**） |
+| 2. 記事 | 指示されたネタで執筆・公開 | 未着手 |
+| 3. 拡張 | OSS集・診断 | 未着手 |
+| 4. スクール | 有料講座への導線 | 未着手 |
+
+### 段階1 の設計メモ
+- 登録者DB: Supabase（`subscribers`: email, status, token, created_at, confirmed_at）
+- メール送信: Resend（確認メール／記事公開のお知らせ／配信停止リンク必須＝特定電子メール法）
+- メールで送信者の名称・住所・連絡先を表示する（特定電子メール法）
+- 続きを読める仕組み: 確認リンクを踏むと署名付きCookieが発行され、サーバー側で本文の後半を出す。後半をHTMLに含めて隠すだけの方式にはしない
+- 記事: `site/content/articles/*.mdx`（frontmatter: title, category, date, summary）
+
+## Dファミリー 稼働状況（2026-11-14 確認）
+
+| プロダクト | URL | 状況 | 対応 |
+|---|---|---|---|
+| ゴリラ予想 | g-yoso.com | 稼働中。参加者0人のまま価格が動いている／コメントが1文字ずつ表示される、という気になる点あり | 要確認 |
+| D-swipe | d-swipe.com | 稼働中。「7-DAY CHALLENGE」の重複、「AKMT+」の表記、ダミーらしき数値あり | 要手入れ |
+| Dlogic | dlogicai.in | 稼働中（JavaScriptで描画するサイト） | — |
+| D-lab | academy.dlogicai.in | **ドメインが存在しない（DNS未設定）** | サイト上はリンクを外し「開講準備中」表示に変更済み |
+| Togel | to-gel.com | 稼働中。リンク `/coaching/solvent-intellectual` の誤記の疑い | 軽微 |
+| ガチャパ | gacha-pa.com | 自サイト上でプレリリース版と表示。当選表示が固定、存在しないカテゴリへのリンク、「受付終了」なのに在庫が大量に残る | 表示を「プレリリース」に変更済み。仕上げるか判断が必要 |
 
 ---
 
 ## これまでの経緯
 
-### 1. デザイン納品物の展開
-- `dinc.zip`（約10.4MB）を `E:\dev\Cusor\dinc` 直下に展開。
-- 中身は **Dファミリー姉妹サイトのデザイン納品物一式**だった。
-  - 目的のコーポレートサイト = `design_handoff_d_inc/`（`D Inc Corporate.dc.html` ＋ README ＋ support.js ＋ ロゴPNG）
-  - 姉妹サイト: `design_handoff_dmarket / dlogic / dlab / togel`
-  - `icon-exports/`（全ロゴPNG 1024px）, `screenshots/`, 参考実装 `src/` `web/`
+1. デザイン納品物 `dinc.zip` を展開（`design_handoff_*` ほか。見本として置いているだけで、編集対象ではない）
+2. `D Inc Corporate.dc.html` を Next.js 14 で忠実に再現（`site/`）。Vercel にデプロイ
+3. 2026-08-03 社名を合同会社Dに変更。プロダクトを6件に（D-market→ゴリラ予想、ガチャパ追加）
+4. 会社概要を実データに差し替え、metadataBase を `https://www.d-llc.net` に変更
+5. お問い合わせフォームを Web3Forms に接続（送信先 dllcjin@proton.me）
+6. 2026-11-14 段階0: D-lab のリンクを停止、ガチャパを「プレリリース」表示に、`/privacy` を新設、フッターの法務リンクを整理（利用規約と特定商取引法の表記は、販売を始めるまで外す）
+7. `meishi/` 名刺の入稿データ（斉藤さん・諏訪部さんの表面＋共通の裏面）。`src/build_meishi.py` で生成する
 
-### 2. Next.js プロジェクト新規構築（`site/`）
-`D Inc Corporate.dc.html` を **High-fidelity で忠実再現**。
-
-- **技術**: Next.js 14 (App Router) / React 18 / TypeScript
-- **方針**: デザインがインラインstyle＋CSS変数ベースのため、Tailwindを使わず
-  **デザイントークンをCSS変数化**（`app/globals.css`）＋インラインstyleで再現。
-- **フォント**: `next/font/google`（Noto Serif JP=見出し / Noto Sans JP=本文 / Inter=英字・数値）
-
-#### 実装セクション（縦スクロール1ページ・10種）
-ヘッダー（スクロール30pxでライト化＋色反転）/ Hero（ネイビーグラデ・フローティングドット・radial glow・統計ストリップ・流れるマーキー）/ 01 MISSION（3 VALUE）/ 02 PRODUCTS（5プロダクト横長カード）/ 03 WHY D / 04 COMPANY（会社概要テーブル）/ 05 NEWS / RECRUIT バナー / CONTACT（フォーム＋トースト）/ フッター（3カラム）
-
-#### 検証結果
-- ✅ `npm install` 成功
-- ✅ `npm run build` 成功（TypeScript型チェック・静的生成すべて通過、ページ 5.43 kB）
-- ✅ `npm run start` で全主要コンテンツがSSRレンダリング確認済み
-
-### 3. GitHub プッシュ
-- リポジトリ: **https://github.com/jinjinsansan/dinc**
-- ブランチ: `main`
-- ルート `.gitignore` で `node_modules` / `.next` / `dinc.zip`(10MB) を除外
-- コミット者: jinjinsansan / goldbenchan@gmail.com
-
-### 4. Vercel デプロイ
-- **デプロイ済み**（ユーザー実施）。
-- ⚠️ 重要設定: Next.jsはリポジトリ直下でなく `site/` にあるため、Vercelの
-  **Root Directory = `site`** を指定する必要がある。
-
----
-
-## ディレクトリ構成（`site/`）
-
+## 構成（`site/`）
 ```
-site/
-├ app/
-│  ├ layout.tsx      フォント読込・メタデータ(SEO/OGP)・favicon
-│  ├ page.tsx        全セクション組み立て（ToastProvider でラップ）
-│  └ globals.css     デザイントークン(CSS変数)・keyframes・レスポンシブ
-├ components/
-│  ├ Header.tsx      'use client' スクロール検知で色反転
-│  ├ Hero.tsx        統計ストリップ・マーキー
-│  ├ Mission.tsx / Products.tsx / WhyD.tsx / Company.tsx / News.tsx
-│  ├ Recruit.tsx / Contact.tsx（'use client' フォーム）/ Footer.tsx
-│  ├ Logo.tsx        共通ロゴSVG＋GradientDefs（dcMasterグラデ）
-│  ├ Toast.tsx       'use client' グローバルトースト(Context)
-│  └ SectionHead.tsx 番号付き罫線ヘッダー(01〜05)
-├ lib/data.ts        全コンテンツ一元管理
-└ public/favicon.svg マスターロゴ
+app/layout.tsx       フォント・メタデータ
+app/page.tsx         トップページ（縦スクロール1ページ）
+app/privacy/page.tsx プライバシーポリシー
+components/          Header / Hero / Mission / Products / WhyD / Company / News / Recruit / Contact / Footer / Logo / Toast / SectionHead
+lib/data.ts          文章・データを一か所で管理
 ```
-
-## デザイントークン（要点）
-- navy `#0b1f3a` / navy-deep `#081627`（ブランド主役）
-- paper `#f6f8fb`（ライト基調背景）/ surface `#fff`
-- cyan `#22b8e6`（コーポレート主アクセント）/ gold `#c9a84c` / pink `#e0518a`
-- 各プロダクト色: D-market `#22b8e6` / D-swipe `#36a7e6` / Dlogic `#FCD535` / D-lab `#e8c96a` / Togel `#ff6fa5`
-
----
-
-## 残りのTODO（実データ差し替え）
-
-> 納品仕様どおり、以下は**サンプル値**。実データに差し替え要。
-
-1. **`lib/data.ts`**
-   - `company`: 代表者名・所在地・設立日・連絡先（現在 `◯◯` のプレースホルダ）
-   - `news`: 実ニュースに差し替え
-   - ~~`products[].href`: 各本番URL~~ → **全6プロダクト設定済み（2026-08-03）**
-2. **`components/Contact.tsx`** の `submit()`
-   - 現在はトースト表示のみ（デモ）。本番はメール送信／フォームSaaS／API に結線。
-3. **`app/layout.tsx`** の `metadataBase`
-   - `https://d-inc.example` → 本番ドメインに変更。
-4. **法務ページ**（プライバシー/利用規約/特商法）
-   - フッターのLEGALリンクは現在トースト「準備中」。別ルートで作成可能な構成。
-
----
 
 ## 開発コマンド
 ```bash
 cd site
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # 本番ビルド
+npm run build
 ```
-
-## 再開時のメモ
-- このリポジトリは `E:\dev\Cusor\dinc`。実装は `site/` 配下のみ。
-- ルート直下のデザイン納品物（`design_handoff_*` 等）は**参考リファレンス**。実装対象ではない。
-- 次の着手候補: ①実データ差し替え ②お問い合わせフォームのバックエンド結線 ③法務ページ追加。

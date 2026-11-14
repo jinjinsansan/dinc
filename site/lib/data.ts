@@ -107,7 +107,8 @@ export const products: Product[] = [
     tileBg: '#0b1f3a',
     status: '開講準備中',
     desc: 'Claude Codeに日本語で指示するだけでWebサービスを作る、8週間のオンライン講座。',
-    href: 'https://academy.dlogicai.in',
+    // academy.dlogicai.in はDNS未設定（2026-11-14確認）。公開まではリンクせず「準備中」表示
+    href: '',
   },
   {
     name: 'Togel',
@@ -127,7 +128,7 @@ export const products: Product[] = [
     accent: '#8f5cf0',
     mark: '#a982ff',
     tileBg: '#0b1f3a',
-    status: '運営中',
+    status: 'プレリリース',
     desc: 'ポケカ・ワンピースカードなどが当たるオンラインガチャ。確率と在庫を公開し、フェアで最高のガチャ体験を。',
     href: 'https://www.gacha-pa.com',
   },
@@ -198,7 +199,7 @@ export const footerCols: FooterCol[] = [
       { label: 'ゴリラ予想', href: 'https://www.g-yoso.com' },
       { label: 'D-swipe', href: 'https://d-swipe.com' },
       { label: 'Dlogic', href: 'https://www.dlogicai.in' },
-      { label: 'D-lab', href: 'https://academy.dlogicai.in' },
+      { label: 'D-lab（準備中）', href: '/#products' },
       { label: 'Togel', href: 'https://www.to-gel.com' },
       { label: 'ガチャパ', href: 'https://www.gacha-pa.com' },
     ],
@@ -206,18 +207,16 @@ export const footerCols: FooterCol[] = [
   {
     title: 'COMPANY',
     links: [
-      { label: '私たちについて', href: '#about' },
-      { label: '会社概要', href: '#company' },
-      { label: 'ニュース', href: '#news' },
-      { label: '採用', href: '#contact' },
+      { label: '私たちについて', href: '/#about' },
+      { label: '会社概要', href: '/#company' },
+      { label: 'ニュース', href: '/#news' },
+      { label: '採用', href: '/#contact' },
     ],
   },
   {
     title: 'LEGAL',
     links: [
-      { label: 'プライバシーポリシー', href: '#' },
-      { label: '利用規約', href: '#' },
-      { label: '特定商取引法', href: '#' },
+      { label: 'プライバシーポリシー', href: '/privacy' },
     ],
   },
 ];

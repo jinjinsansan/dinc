@@ -25,13 +25,13 @@ export function Footer() {
               <div style={{ fontFamily: 'var(--inter)', fontSize: 11, fontWeight: 700, letterSpacing: '.16em', color: 'rgba(234,242,251,.4)', marginBottom: 16 }}>{col.title}</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 11 }}>
                 {col.links.map((l) => {
-                  const legal = col.title === 'LEGAL';
+                  const pending = l.href === '#';
                   return (
                     <a
                       key={l.label}
                       href={l.href}
                       onClick={
-                        legal
+                        pending
                           ? (e) => {
                               e.preventDefault();
                               flash(`${l.label}（準備中）`);
