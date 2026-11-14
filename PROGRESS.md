@@ -37,7 +37,7 @@
 | プロダクト | URL | 状況 | 対応 |
 |---|---|---|---|
 | ゴリラ予想 | g-yoso.com | 稼働中。参加者0人のまま価格が動いている／コメントが1文字ずつ表示される、という気になる点あり | 要確認 |
-| D-swipe | d-swipe.com | 稼働中。「7-DAY CHALLENGE」の重複、「AKMT+」の表記、ダミーらしき数値あり | 要手入れ |
+| D-swipe | d-swipe.com | 稼働中。「7-DAY CHALLENGE」の重複、「AKMT+」の表記、ダミーらしき数値あり | **メンテナンス中**（トップは表示し、新規登録のみ停止） |
 | Dlogic | dlogicai.in | 稼働中（JavaScriptで描画するサイト） | — |
 | D-lab | academy.dlogicai.in | **ドメインが存在しない（DNS未設定）** | サイト上はリンクを外し「開講準備中」表示に変更済み |
 | Togel | to-gel.com | 稼働中。リンク `/coaching/solvent-intellectual` の誤記の疑い | 軽微 |
