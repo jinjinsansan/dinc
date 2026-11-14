@@ -20,17 +20,21 @@
 | 段階 | 内容 | 状態 |
 |---|---|---|
 | 0. 整理 | アプリの現状確認と表示修正、プライバシーポリシー作成 | ✅ 2026-11-14 |
-| 1. 基盤 | 記事ページ（MDX）・5カテゴリ・メルマガ（Supabase＋Resend）・続きを読める仕組み・自動配信・配信停止 | 未着手（**各サービスのアカウント作成が必要**） |
+| 1. 基盤 | 記事ページ・5カテゴリ・メルマガ（Resendのみ）・続きを読める仕組み・新着配信・配信停止 | ✅ 実装済み（2026-11-14）。**Vercel環境変数の設定待ち** |
 | 2. 記事 | 指示されたネタで執筆・公開 | 未着手 |
 | 3. 拡張 | OSS集・診断 | 未着手 |
 | 4. スクール | 有料講座への導線 | 未着手 |
 
-### 段階1 の設計メモ
-- 登録者DB: Supabase（`subscribers`: email, status, token, created_at, confirmed_at）
-- メール送信: Resend（確認メール／記事公開のお知らせ／配信停止リンク必須＝特定電子メール法）
-- メールで送信者の名称・住所・連絡先を表示する（特定電子メール法）
-- 続きを読める仕組み: 確認リンクを踏むと署名付きCookieが発行され、サーバー側で本文の後半を出す。後半をHTMLに含めて隠すだけの方式にはしない
-- 記事: `site/content/articles/*.mdx`（frontmatter: title, category, date, summary）
+### 段階1 の仕組み（実装済み）
+- **DBなし**。登録者は Resend の Contacts（Segment）に保存し、配信は Resend Broadcasts を使う（配信停止リンクは `{{{RESEND_UNSUBSCRIBE_URL}}}` で自動）
+- 記事: `site/content/articles/<slug>.md`（frontmatter: title / category / date / summary / draft）。本文の `<!-- members -->` 以降が会員限定
+  - カテゴリ key: `keiba-ai` / `indie-dev` / `oss` / `ai-news` / `security`（`lib/categories.ts`）
+  - `draft: true` は本番には出ない（ローカルでのみ表示）。`sample-draft.md` は動作確認用
+- 登録の流れ: 記事内のフォーム → `POST /api/subscribe` で確認メール送信 → `GET /api/subscribe/confirm` で Resend に連絡先を登録し、署名付きCookie `d_member`（1年）を発行 → 記事の続きが表示される
+  - 会員限定パートはサーバー側で出し分ける（ロック中はHTMLに含まれない）。別のブラウザで読むときは、同じメールアドレスで再度確認する
+- 新着配信: `cd site && npm run notify -- <slug>`（内容確認のみ）→ `npm run notify -- <slug> --send`（実際に配信）
+- 必要な環境変数（Vercel と `site/.env.local`）: `RESEND_API_KEY` / `RESEND_SEGMENT_ID` / `MAIL_FROM`（例 `合同会社D <news@d-llc.net>`、Resendでドメイン認証済みであること）/ `SUBSCRIBE_SECRET`（32文字以上のランダム文字列）/ `SITE_URL`（任意）
+- 未対応: トップページのナビに「記事」を追加（最初の記事を公開するタイミングで行う）
 
 ## Dファミリー 稼働状況（2026-11-14 確認）
 
