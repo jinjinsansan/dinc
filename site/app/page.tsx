@@ -7,6 +7,7 @@ import { Products } from '@/components/Products';
 import { WhyD } from '@/components/WhyD';
 import { Company } from '@/components/Company';
 import { News } from '@/components/News';
+import { Builders } from '@/components/Builders';
 import { Recruit } from '@/components/Recruit';
 import { Contact } from '@/components/Contact';
 import { Footer } from '@/components/Footer';
@@ -21,6 +22,7 @@ export default function Home() {
         <Mission />
         <Products />
         <WhyD />
+        <Builders />
         <Company />
         <News />
         <Recruit />

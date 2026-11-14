@@ -156,3 +156,5 @@ a {
 .dc-prose th { background: var(--paper2); }
 .dc-prose img { max-width: 100%; border-radius: 12px; }
 .dc-prose hr { border: none; border-top: 1px solid var(--line); margin: 40px 0; }
+.dc-shindan-option { transition: all .15s ease; }
+.dc-shindan-option:hover { border-color: var(--cyan) !important; background: rgba(34,184,230,.08) !important; }

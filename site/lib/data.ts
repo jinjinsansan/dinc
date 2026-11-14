@@ -217,6 +217,8 @@ export const footerCols: FooterCol[] = [
     title: 'COMPANY',
     links: [
       { label: '記事', href: '/articles' },
+      { label: 'OSS集', href: '/oss' },
+      { label: '個人開発タイプ診断', href: '/shindan' },
       { label: '私たちについて', href: '/#about' },
       { label: '会社概要', href: '/#company' },
       { label: 'ニュース', href: '/#news' },
