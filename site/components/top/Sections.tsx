@@ -118,7 +118,7 @@ export function Services() {
                 <span className="dt-service-name">{s.name}</span>
                 <span className="dt-service-about">
                   <span className="dt-service-kind">{s.kind}</span>
-                  <span className="dt-service-desc">{s.desc}</span>
+                  {s.desc && <span className="dt-service-desc">{s.desc}</span>}
                 </span>
                 {s.href && (
                   <span aria-hidden="true" className="dt-service-go">↗</span>
