@@ -56,13 +56,13 @@ export function ArtifactCard({ a }: { a: Artifact }) {
         <p style={{ fontSize: 14, lineHeight: 1.8, color: 'var(--sub)', margin: 0 }}>{a.summary}</p>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 'auto', paddingTop: 8 }}>
           {a.url ? (
-            <a href={a.url} target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, fontWeight: 700, padding: '9px 18px', borderRadius: 999, background: 'var(--navy)', color: '#fff', textDecoration: 'none' }}>
+            <a href={a.url} target="_blank" rel="noopener noreferrer" className="dc-btn" style={{ fontSize: 13, fontWeight: 700, padding: '9px 18px', borderRadius: 999, background: 'var(--navy)', color: '#fff', textDecoration: 'none' }}>
               使ってみる ↗
             </a>
           ) : (
             <span style={{ fontSize: 13, fontWeight: 700, padding: '9px 18px', borderRadius: 999, background: 'var(--paper2)', color: 'var(--dim)' }}>公開準備中</span>
           )}
-          <a href={href} style={{ fontSize: 13, fontWeight: 700, padding: '9px 18px', borderRadius: 999, border: '1px solid var(--line)', color: 'var(--text)', textDecoration: 'none' }}>
+          <a href={href} className="dc-btn" style={{ fontSize: 13, fontWeight: 700, padding: '9px 18px', borderRadius: 999, border: '1px solid var(--line)', color: 'var(--text)', textDecoration: 'none' }}>
             {hasVideo ? '動画と解説を見る →' : '解説を見る →'}
           </a>
         </div>

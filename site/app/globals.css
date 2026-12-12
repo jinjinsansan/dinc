@@ -17,6 +17,8 @@
   --pink: #e0518a;
   --green: #1f9d6b;
   --violet: #7c6bd6;
+  /* 動きの共通カーブ（強めの ease-out）。入場・押下・ホバーの移動はこれを使う */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   /* --sans / --serif / --inter are injected by next/font in layout.tsx */
 }
 
@@ -57,9 +59,22 @@ a {
 }
 
 /* ── keyframes ───────────────────────────── */
-@keyframes dcFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+/* ヒーローの入場。1回の訪問で1度だけ。主役ほど大きく動き、後の要素ほど間隔を詰める */
+@keyframes dcRise {
+  from { opacity: 0; transform: translateY(var(--from, 12px)); }
+}
+.dc-enter { animation: dcRise 300ms var(--ease-out) backwards; }
+.dc-beat-0 { --from: 16px; animation-delay: 0ms; }
+.dc-beat-1 { --from: 10px; animation-delay: 70ms; }
+.dc-beat-2 { --from: 6px; animation-delay: 120ms; }
+.dc-beat-3 { --from: 0px; animation-delay: 160ms; }
+
+/* ── ボタン：押した瞬間に少し縮んで反応を返す ── */
+.dc-btn {
+  transition: transform 160ms var(--ease-out);
+}
+.dc-btn:active {
+  transform: scale(0.97);
 }
 @keyframes dcToast {
   from { opacity: 0; transform: translate(-50%, 8px); }
@@ -78,11 +93,10 @@ a {
   align-items: center;
 }
 .dc-hero-feature {
-  transition: transform 0.25s ease, border-color 0.25s ease;
+  transition: transform 200ms var(--ease-out), border-color 200ms ease;
 }
-.dc-hero-feature:hover {
-  transform: translateY(-3px);
-  border-color: rgba(34, 184, 230, 0.6) !important;
+.dc-hero-feature:active {
+  transform: scale(0.99);
 }
 .dc-play {
   border-radius: 50%;
@@ -100,26 +114,16 @@ a {
   border-color: transparent transparent transparent #fff;
   font-size: 16px;
 }
-.dc-video-btn:hover .dc-play {
-  background: var(--cyan);
-}
 
 /* ── product card hover ──────────────────── */
 .dc-product-card {
   box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03);
-  transition: box-shadow 0.25s ease, transform 0.25s ease;
-}
-.dc-product-card:hover {
-  box-shadow: 0 14px 40px -18px rgba(16, 24, 40, 0.22);
-  transform: translateY(-2px);
+  transition: box-shadow 200ms ease, transform 200ms var(--ease-out);
 }
 
 /* ── news row hover ──────────────────────── */
 .dc-news-row {
-  transition: background 0.2s ease;
-}
-.dc-news-row:hover {
-  background: var(--paper);
+  transition: background-color 150ms ease;
 }
 
 /* ── form focus ──────────────────────────── */
@@ -128,11 +132,39 @@ a {
 }
 
 /* ── footer link hover ───────────────────── */
-.dc-footer-link {
-  transition: color 0.2s ease;
+/* ── ホバーはマウス操作のときだけ（タッチ端末ではタップ後にホバーが残るため） ── */
+@media (hover: hover) and (pointer: fine) {
+  .dc-hero-feature:hover {
+    transform: translateY(-3px);
+    border-color: rgba(34, 184, 230, 0.6) !important;
+  }
+  .dc-video-btn:hover .dc-play {
+    background: var(--cyan);
+  }
+  .dc-product-card:hover {
+    box-shadow: 0 14px 40px -18px rgba(16, 24, 40, 0.22);
+    transform: translateY(-2px);
+  }
+  .dc-news-row:hover {
+    background-color: var(--paper);
+  }
+  .dc-footer-link:hover {
+    color: #fff;
+  }
+  .dc-shindan-option:hover {
+    border-color: var(--cyan) !important;
+    background-color: rgba(34, 184, 230, 0.08) !important;
+  }
 }
-.dc-footer-link:hover {
-  color: #fff;
+
+/* ── 「動きを減らす」設定の人には、移動と拡大縮小をやめてフェードだけ残す ── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .dc-enter { --from: 0px; animation-duration: 200ms; animation-delay: 0ms; }
+  .dc-btn:active,
+  .dc-hero-feature:active,
+  .dc-hero-feature:hover,
+  .dc-product-card:hover { transform: none; }
 }
 
 /* ── responsive: collapse grids on mobile ── */
@@ -175,5 +207,4 @@ a {
 .dc-prose th { background: var(--paper2); }
 .dc-prose img { max-width: 100%; border-radius: 12px; }
 .dc-prose hr { border: none; border-top: 1px solid var(--line); margin: 40px 0; }
-.dc-shindan-option { transition: all .15s ease; }
-.dc-shindan-option:hover { border-color: var(--cyan) !important; background: rgba(34,184,230,.08) !important; }
+.dc-shindan-option { transition: border-color 150ms ease, background-color 150ms ease; }

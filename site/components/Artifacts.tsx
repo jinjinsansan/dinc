@@ -24,7 +24,7 @@ export function Artifacts() {
           ))}
         </div>
         <div style={{ marginTop: 44, textAlign: 'center' }}>
-          <a href="/artifacts" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, fontSize: 15, fontWeight: 700, padding: '15px 30px', borderRadius: 999, background: 'var(--navy)', color: '#fff', textDecoration: 'none' }}>
+          <a href="/artifacts" className="dc-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, fontSize: 15, fontWeight: 700, padding: '15px 30px', borderRadius: 999, background: 'var(--navy)', color: '#fff', textDecoration: 'none' }}>
             すべてのアーティファクトを見る（{all.length}件） <span>→</span>
           </a>
         </div>

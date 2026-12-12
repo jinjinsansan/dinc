@@ -132,6 +132,7 @@ export function Contact() {
           </div>
           <button
             type="submit"
+            className="dc-btn"
             disabled={sending}
             style={{ width: '100%', cursor: sending ? 'wait' : 'pointer', fontFamily: 'inherit', fontWeight: 700, fontSize: 15, padding: 15, border: 'none', borderRadius: 12, background: 'var(--navy)', color: '#fff', opacity: sending ? 0.6 : 1 }}
           >

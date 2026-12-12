@@ -78,6 +78,7 @@ export function SubscribeBox({ next, variant = 'gate' }: Props) {
           />
           <button
             type="submit"
+            className="dc-btn"
             disabled={state === 'sending'}
             style={{ flex: '0 0 auto', padding: '14px 24px', borderRadius: 12, border: 'none', background: 'var(--cyan)', color: 'var(--navy-deep)', fontWeight: 800, fontSize: 15, cursor: 'pointer', opacity: state === 'sending' ? 0.6 : 1 }}
           >

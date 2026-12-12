@@ -49,14 +49,14 @@ export default async function ArtifactPage({ params }: Props) {
 
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', margin: '26px 0 0' }}>
           {a.url ? (
-            <a href={a.url} target="_blank" rel="noopener noreferrer" style={{ fontSize: 15, fontWeight: 700, padding: '15px 30px', borderRadius: 999, background: 'var(--cyan)', color: 'var(--navy-deep)', textDecoration: 'none' }}>
+            <a href={a.url} target="_blank" rel="noopener noreferrer" className="dc-btn" style={{ fontSize: 15, fontWeight: 700, padding: '15px 30px', borderRadius: 999, background: 'var(--cyan)', color: 'var(--navy-deep)', textDecoration: 'none' }}>
               このアーティファクトを使ってみる ↗
             </a>
           ) : (
             <span style={{ fontSize: 15, fontWeight: 700, padding: '15px 30px', borderRadius: 999, background: 'var(--paper2)', color: 'var(--dim)' }}>アーティファクトは公開準備中です</span>
           )}
           {id && (
-            <a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer" style={{ fontSize: 15, fontWeight: 700, padding: '15px 30px', borderRadius: 999, border: '1px solid var(--line)', background: 'var(--surface)', color: 'var(--text)', textDecoration: 'none' }}>
+            <a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer" className="dc-btn" style={{ fontSize: 15, fontWeight: 700, padding: '15px 30px', borderRadius: 999, border: '1px solid var(--line)', background: 'var(--surface)', color: 'var(--text)', textDecoration: 'none' }}>
               YouTubeで見る ↗
             </a>
           )}

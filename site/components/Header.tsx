@@ -36,7 +36,7 @@ export function Header() {
         backdropFilter: 'blur(14px)',
         WebkitBackdropFilter: 'blur(14px)',
         borderBottom: `1px solid ${scrolled ? 'var(--line)' : 'transparent'}`,
-        transition: 'all .3s ease',
+        transition: 'background-color 200ms ease, border-color 200ms ease',
       }}
     >
       <div
@@ -110,6 +110,7 @@ export function Header() {
           </div>
           <a
             href="#contact"
+            className="dc-btn"
             style={{
               marginLeft: 8,
               display: 'inline-flex',
@@ -123,7 +124,7 @@ export function Header() {
               color: '#fff',
               textDecoration: 'none',
               border: `1px solid ${navCtaBorder}`,
-              transition: 'all .3s ease',
+              transition: 'transform 160ms var(--ease-out), background-color 200ms ease, border-color 200ms ease',
             }}
           >
             お問い合わせ <span style={{ fontSize: 14 }}>→</span>

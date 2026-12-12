@@ -34,7 +34,7 @@ export function LineCta({ url, title, compact = false }: { url?: string; title?:
       </div>
       <div style={{ flexShrink: 0 }}>
         {href ? (
-          <a href={href} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, fontSize: 16, fontWeight: 700, padding: '17px 32px', borderRadius: 999, background: LINE_GREEN, color: '#fff', textDecoration: 'none' }}>
+          <a href={href} target="_blank" rel="noopener noreferrer" className="dc-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, fontSize: 16, fontWeight: 700, padding: '17px 32px', borderRadius: 999, background: LINE_GREEN, color: '#fff', textDecoration: 'none' }}>
             {line.button} <span>→</span>
           </a>
         ) : (

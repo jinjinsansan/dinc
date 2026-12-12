@@ -21,12 +21,11 @@ export function Hero() {
         overflow: 'hidden',
       }}
     >
-      <div style={{ position: 'absolute', top: '14%', right: '6%', width: 11, height: 11, borderRadius: '50%', background: 'var(--cyan)', boxShadow: '0 0 26px var(--cyan)', animation: 'dcFloat 7s ease-in-out infinite' }} />
-      <div style={{ position: 'absolute', top: '34%', left: '4%', width: 8, height: 8, borderRadius: '50%', background: 'var(--pink)', boxShadow: '0 0 20px var(--pink)', animation: 'dcFloat 8s ease-in-out infinite .6s' }} />
       <div style={{ position: 'absolute', top: '-18%', left: '50%', transform: 'translateX(-50%)', width: 900, height: 900, maxWidth: '130vw', background: 'radial-gradient(circle,rgba(34,184,230,.14),transparent 62%)', pointerEvents: 'none' }} />
 
       <div className="dc-hero-grid" style={{ position: 'relative', zIndex: 2, maxWidth: 1280, margin: '0 auto', padding: '130px 30px 110px' }}>
         <div>
+          <div className="dc-enter dc-beat-0">
           <div style={{ fontFamily: 'var(--inter)', fontSize: 12, fontWeight: 700, letterSpacing: '.32em', color: 'var(--cyan)', marginBottom: 30 }}>
             D LLC — ARTIFACTS &amp; VIDEOS
           </div>
@@ -37,19 +36,20 @@ export function Hero() {
               </span>
             ))}
           </h1>
-          <p style={{ margin: '34px 0 0', fontSize: 'clamp(15px,1.6vw,18px)', lineHeight: 2, color: 'rgba(234,242,251,.82)', maxWidth: '34em' }}>{hero.lead}</p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginTop: 42 }}>
-            <a href="#artifacts" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, fontSize: 15, fontWeight: 700, padding: '16px 30px', borderRadius: 999, background: 'var(--cyan)', color: 'var(--navy-deep)', textDecoration: 'none' }}>
+          </div>
+          <p className="dc-enter dc-beat-1" style={{ margin: '34px 0 0', fontSize: 'clamp(15px,1.6vw,18px)', lineHeight: 2, color: 'rgba(234,242,251,.82)', maxWidth: '34em' }}>{hero.lead}</p>
+          <div className="dc-enter dc-beat-2" style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginTop: 42 }}>
+            <a href="#artifacts" className="dc-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, fontSize: 15, fontWeight: 700, padding: '16px 30px', borderRadius: 999, background: 'var(--cyan)', color: 'var(--navy-deep)', textDecoration: 'none' }}>
               アーティファクトを見る <span>→</span>
             </a>
-            <a href="#about" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, fontSize: 15, fontWeight: 700, padding: '16px 30px', borderRadius: 999, background: 'rgba(255,255,255,.06)', border: '1px solid rgba(255,255,255,.2)', color: '#fff', textDecoration: 'none' }}>
+            <a href="#about" className="dc-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, fontSize: 15, fontWeight: 700, padding: '16px 30px', borderRadius: 999, background: 'rgba(255,255,255,.06)', border: '1px solid rgba(255,255,255,.2)', color: '#fff', textDecoration: 'none' }}>
               私たちについて
             </a>
           </div>
         </div>
 
         {latest && (
-          <a href={`/artifacts/${latest.slug}`} className="dc-hero-feature" style={{ display: 'block', textDecoration: 'none', color: 'inherit', background: 'rgba(255,255,255,.05)', border: '1px solid rgba(255,255,255,.14)', borderRadius: 22, padding: 14 }}>
+          <a href={`/artifacts/${latest.slug}`} className="dc-hero-feature dc-enter dc-beat-3" style={{ display: 'block', textDecoration: 'none', color: 'inherit', background: 'rgba(255,255,255,.05)', border: '1px solid rgba(255,255,255,.14)', borderRadius: 22, padding: 14 }}>
             <ArtifactThumb a={latest} radius={12} />
             <div style={{ padding: '16px 8px 6px' }}>
               <div style={{ fontFamily: 'var(--inter)', fontSize: 11, fontWeight: 700, letterSpacing: '.16em', color: 'var(--cyan)', marginBottom: 8 }}>
