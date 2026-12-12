@@ -6,21 +6,21 @@ import { getCategory } from '@/lib/categories';
 import { ossList, type DevType } from '@/lib/oss';
 import { resultTypes } from '@/lib/shindan';
 
-type Props = { params: { type: string } };
+type Props = { params: Promise<{ type: string }> };
 
 export function generateStaticParams() {
   return Object.keys(resultTypes).map((type) => ({ type }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
-  const r = resultTypes[params.type as DevType];
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const r = resultTypes[(await params).type as DevType];
   if (!r) return {};
   const title = `私は「${r.name}」でした ― AI個人開発タイプ診断 | 合同会社D`;
   return { title, description: r.catch, openGraph: { title, description: r.catch } };
 }
 
-export default function ResultPage({ params }: Props) {
-  const r = resultTypes[params.type as DevType];
+export default async function ResultPage({ params }: Props) {
+  const r = resultTypes[(await params).type as DevType];
   if (!r) notFound();
   const oss = ossList.filter((o) => o.types.includes(r.key)).slice(0, 6);
   const cat = getCategory(r.articleCategory);

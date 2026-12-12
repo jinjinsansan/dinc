@@ -7,10 +7,10 @@ import { getArticle } from '@/lib/articles';
 import { getCategory } from '@/lib/categories';
 import { MEMBER_COOKIE, verifyToken } from '@/lib/member';
 
-type Props = { params: { slug: string }; searchParams: { subscribe?: string } };
+type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ subscribe?: string }> };
 
-export function generateMetadata({ params }: Props): Metadata {
-  const a = getArticle(params.slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const a = getArticle((await params).slug);
   if (!a) return {};
   return {
     title: `${a.title} | 合同会社D`,
@@ -19,11 +19,12 @@ export function generateMetadata({ params }: Props): Metadata {
   };
 }
 
-export default function ArticlePage({ params, searchParams }: Props) {
+export default async function ArticlePage(props: Props) {
+  const [params, searchParams, cookieStore] = await Promise.all([props.params, props.searchParams, cookies()]);
   const a = getArticle(params.slug);
   if (!a) notFound();
   const c = getCategory(a.category);
-  const isMember = Boolean(verifyToken(cookies().get(MEMBER_COOKIE)?.value, 'member'));
+  const isMember = Boolean(verifyToken(cookieStore.get(MEMBER_COOKIE)?.value, 'member'));
   const locked = a.gated && !isMember;
   const path = `/articles/${a.slug}`;
 

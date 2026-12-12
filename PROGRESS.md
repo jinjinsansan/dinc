@@ -1,6 +1,6 @@
 # 合同会社D（D LLC）公式サイト — 作業履歴・引き継ぎ書
 
-最終更新: 2026-11-14 ／ 本番: https://www.d-llc.net（Vercel・Root Directory = `site`）
+最終更新: 2026-12-12 ／ 本番: https://www.d-llc.net（Vercel・Root Directory = `site`）
 
 ---
 
@@ -58,7 +58,8 @@
 4. 会社概要を実データに差し替え、metadataBase を `https://www.d-llc.net` に変更
 5. お問い合わせフォームを Web3Forms に接続（送信先 dllcjin@proton.me）
 6. 2026-11-14 段階0: D-lab のリンクを停止、ガチャパを「プレリリース」表示に、`/privacy` を新設、フッターの法務リンクを整理（利用規約と特定商取引法の表記は、販売を始めるまで外す）
-7. `meishi/` 名刺の入稿データ（斉藤さん・諏訪部さんの表面＋共通の裏面）。`src/build_meishi.py` で生成する
+7. 2026-12-12 Next.js 14.2.5 → 16.5.1、React 18 → 19 に更新（14系はサポート終了で、重大な脆弱性が残っていたため）。`params`・`searchParams`・`cookies()` を非同期の書き方に変更。`npm audit` は0件
+8. `meishi/` 名刺の入稿データ（斉藤さん・諏訪部さんの表面＋共通の裏面）。`src/build_meishi.py` で生成する
 
 ## 構成（`site/`）
 ```

@@ -10,8 +10,9 @@ export const metadata: Metadata = {
 
 const levelColor: Record<string, string> = { 入門: '#2fb67c', 中級: '#22b8e6', 上級: '#e0518a' };
 
-export default function OssPage({ searchParams }: { searchParams: { category?: string } }) {
-  const current = ossCategories.find((c) => c.key === searchParams.category)?.key as OssCategoryKey | undefined;
+export default async function OssPage({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
+  const { category } = await searchParams;
+  const current = ossCategories.find((c) => c.key === category)?.key as OssCategoryKey | undefined;
   const list = current ? ossList.filter((o) => o.category === current) : ossList;
 
   const chip = (active: boolean): React.CSSProperties => ({

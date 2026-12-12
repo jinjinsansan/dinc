@@ -1,9 +1,9 @@
 # 合同会社D（D LLC）コーポレートサイト
 
-`D Inc Corporate.dc.html`（デザインハンドオフ）を Next.js 14 App Router で実装したコーポレートサイト。
+`D Inc Corporate.dc.html`（デザインハンドオフ）を Next.js（App Router）で実装したコーポレートサイト。現状・運用手順はリポジトリ直下の `PROGRESS.md` を参照。
 
 ## 構成
-- Next.js 14 (App Router) / React 18 / TypeScript
+- Next.js 16 (App Router) / React 19 / TypeScript
 - スタイリング: デザイントークンを CSS 変数化（`app/globals.css`）＋インラインstyle（ハンドオフ忠実再現）
 - フォント: `next/font/google`（Noto Serif JP / Noto Sans JP / Inter）
 
@@ -18,11 +18,8 @@ npm run build    # 本番ビルド
 - `app/` — layout（フォント/メタ）, page（セクション組み立て）, globals.css
 - `components/` — Header / Hero / Mission / Products / WhyD / Company / News / Recruit / Contact / Footer / Logo / Toast / SectionHead
 - `lib/data.ts` — コンテンツ（ナビ・プロダクト・会社概要・ニュース等）
-
-## 実データ差し替え（TODO）
-- `lib/data.ts` の `company`（代表者・所在地・連絡先）／`news`（実ニュース）／`products[].href`（各本番URL）
-- `components/Contact.tsx` の `submit()` をメール送信 / フォームSaaS / API に結線
-- `app/layout.tsx` の `metadataBase` を本番ドメインに
+- `content/articles/` — 記事（Markdown）。`lib/articles.ts` で読み込み
+- `app/api/subscribe/` — メルマガ登録（Resend）
 
 ## デプロイ（Vercel）
 リポジトリ直下ではなく `site/` がプロジェクトルート。Vercel の **Root Directory** を `site` に設定。

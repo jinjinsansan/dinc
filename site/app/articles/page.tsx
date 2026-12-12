@@ -9,8 +9,9 @@ export const metadata: Metadata = {
   description: '競馬AI・個人開発・オープンソース・AIニュース・セキュリティ。AIで個人開発をする人のための実践的な記事。',
 };
 
-export default function ArticlesPage({ searchParams }: { searchParams: { category?: string } }) {
-  const current = getCategory(searchParams.category ?? '');
+export default async function ArticlesPage({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
+  const { category } = await searchParams;
+  const current = getCategory(category ?? '');
   const all = getAllArticles();
   const list = current ? all.filter((a) => a.category === current.key) : all;
 
