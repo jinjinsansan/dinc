@@ -25,13 +25,12 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.d-llc.net'),
-  title: '合同会社D（D LLC）— AIで、個人の「できる」を増やす。',
-  description:
-    'AIで個人の「できる」を増やすプロダクトスタジオ。予測市場・競馬予想AI・性格診断・ノーコード開発教育まで、プロダクト群「Dファミリー」を企画・開発・運営しています。',
-  keywords: ['合同会社D', 'D LLC', 'AI', 'Dファミリー', 'ゴリラ予想', 'Dlogic', 'D-lab', 'Togel', 'D-swipe', 'ガチャパ'],
+  title: '合同会社D（D LLC）— 小さなAIアプリを、つくって、見せる。',
+  description: '合同会社Dは、ブラウザでそのまま動く小さなWebアプリ「アーティファクト」を作り、ひとつずつ動画で解説しています。',
+  keywords: ['合同会社D', 'D LLC', 'AI', 'アーティファクト', 'Webアプリ', '解説動画'],
   openGraph: {
-    title: '合同会社D（D LLC）— AIで、個人の「できる」を増やす。',
-    description: 'AIで個人の「できる」を増やすプロダクトスタジオ。Dファミリーを企画・開発・運営。',
+    title: '合同会社D（D LLC）— 小さなAIアプリを、つくって、見せる。',
+    description: '合同会社Dは、ブラウザでそのまま動く小さなWebアプリ「アーティファクト」を作り、ひとつずつ動画で解説しています。',
     type: 'website',
     locale: 'ja_JP',
     siteName: 'D LLC',
@@ -39,7 +38,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: '合同会社D（D LLC）',
-    description: 'AIで個人の「できる」を増やすプロダクトスタジオ。',
+    description: '小さなAIアプリ「アーティファクト」と、その解説動画。',
   },
   icons: {
     icon: '/favicon.svg',

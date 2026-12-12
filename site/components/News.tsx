@@ -5,7 +5,7 @@ export function News() {
   return (
     <section id="news" style={{ padding: '120px 30px', borderBottom: '1px solid var(--line)' }}>
       <div style={{ maxWidth: 1000, margin: '0 auto' }}>
-        <SectionHead no="05" en="NEWS" mb={40} />
+        <SectionHead no="04" en="NEWS" mb={40} />
         <div style={{ borderTop: '1px solid var(--line)' }}>
           {news.map((n) => {
             const external = n.href?.startsWith('http');

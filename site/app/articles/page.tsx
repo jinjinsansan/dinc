@@ -36,7 +36,7 @@ export default async function ArticlesPage({ searchParams }: { searchParams: Pro
           AI個人開発の、実践知。
         </h1>
         <p style={{ color: 'var(--sub)', margin: '0 0 36px', maxWidth: '40em' }}>
-          6つのプロダクトを一人ひとりの力で作り、運営してきた合同会社Dが、現場で得た知見をお届けします。
+          AIでアプリを作り、運営してきた合同会社Dが、現場で得た知見をお届けします。
         </p>
 
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 44 }}>

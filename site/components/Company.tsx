@@ -5,7 +5,7 @@ export function Company() {
   return (
     <section id="company" style={{ padding: '130px 30px', background: 'var(--paper2)', borderBottom: '1px solid var(--line)' }}>
       <div style={{ maxWidth: 1000, margin: '0 auto' }}>
-        <SectionHead no="04" en="COMPANY" mb={48} />
+        <SectionHead no="03" en="COMPANY" mb={48} />
         <h2 style={{ fontFamily: 'var(--serif)', fontSize: 'clamp(26px,4vw,46px)', fontWeight: 700, margin: '0 0 44px' }}>会社概要</h2>
         <div style={{ background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: 18, overflow: 'hidden' }}>
           {company.map((c) => (

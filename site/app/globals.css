@@ -65,17 +65,43 @@ a {
   from { opacity: 0; transform: translate(-50%, 8px); }
   to { opacity: 1; transform: translate(-50%, 0); }
 }
-@keyframes dcMarquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+/* ── artifacts ───────────────────────────── */
+.dc-artifact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 22px;
 }
-
-.dc-marquee-track {
-  display: flex;
-  gap: 48px;
-  width: max-content;
-  animation: dcMarquee 24s linear infinite;
-  white-space: nowrap;
+.dc-hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+.dc-hero-feature {
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.dc-hero-feature:hover {
+  transform: translateY(-3px);
+  border-color: rgba(34, 184, 230, 0.6) !important;
+}
+.dc-play {
+  border-radius: 50%;
+  background: rgba(8, 22, 39, 0.78);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+}
+.dc-play::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  transform: translate(-50%, -50%);
+  border-style: solid;
+  border-width: 0.62em 0 0.62em 1em;
+  border-color: transparent transparent transparent #fff;
+  font-size: 16px;
+}
+.dc-video-btn:hover .dc-play {
+  background: var(--cyan);
 }
 
 /* ── product card hover ──────────────────── */
@@ -113,14 +139,7 @@ a {
 @media (max-width: 860px) {
   .dc-grid-3 { grid-template-columns: 1fr !important; }
   .dc-grid-2 { grid-template-columns: 1fr !important; gap: 36px !important; }
-  .dc-hero-stats { grid-template-columns: repeat(2, 1fr) !important; }
-  .dc-product-card {
-    grid-template-columns: auto 1fr !important;
-  }
-  .dc-product-status {
-    grid-column: 1 / -1;
-    text-align: left !important;
-  }
+  .dc-hero-grid { grid-template-columns: 1fr; gap: 44px; padding-top: 110px !important; padding-bottom: 70px !important; }
   .dc-news-row {
     grid-template-columns: 92px 1fr !important;
     row-gap: 6px !important;
@@ -135,7 +154,7 @@ a {
 }
 
 @media (max-width: 520px) {
-  .dc-hero-stats { grid-template-columns: 1fr 1fr !important; }
+  .dc-artifact-grid { grid-template-columns: 1fr; }
   .dc-footer-grid { grid-template-columns: 1fr !important; }
 }
 

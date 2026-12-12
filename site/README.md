@@ -16,8 +16,9 @@ npm run build    # 本番ビルド
 
 ## ディレクトリ
 - `app/` — layout（フォント/メタ）, page（セクション組み立て）, globals.css
-- `components/` — Header / Hero / Mission / Products / WhyD / Company / News / Recruit / Contact / Footer / Logo / Toast / SectionHead
-- `lib/data.ts` — コンテンツ（ナビ・プロダクト・会社概要・ニュース等）
+- `components/` — Header / Hero / Artifacts / ArtifactCard / VideoEmbed / Mission / Builders / Company / News / Contact / Footer / Logo / Toast / SectionHead
+- `lib/artifacts.ts` — アーティファクトと解説動画の一覧（追加はここに1ブロック足すだけ）
+- `lib/data.ts` — コンテンツ（ナビ・ヒーローのコピー・会社概要・ニュース等）
 - `content/articles/` — 記事（Markdown）。`lib/articles.ts` で読み込み
 - `app/api/subscribe/` — メルマガ登録（Resend）
 

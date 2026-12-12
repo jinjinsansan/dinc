@@ -5,7 +5,7 @@ export function Mission() {
   return (
     <section id="about" style={{ padding: '130px 30px', borderBottom: '1px solid var(--line)' }}>
       <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-        <SectionHead no="01" en="MISSION" />
+        <SectionHead no="02" en="MISSION" />
         <h2 style={{ fontFamily: 'var(--serif)', fontSize: 'clamp(30px,4.6vw,56px)', lineHeight: 1.35, fontWeight: 700, letterSpacing: '-.01em', margin: 0, maxWidth: '20em' }}>
           テクノロジーを、
           <br />
@@ -13,8 +13,8 @@ export function Mission() {
         </h2>
         <p style={{ margin: '38px 0 0', fontSize: 17, lineHeight: 2.1, color: 'var(--sub)', maxWidth: '42em' }}>
           専門知識や資本がなくても、AIがあれば誰もが「作れる側・選べる側」に立てる時代になりました。合同会社Dは、その変化を一人ひとりの手元に届けるために、難しい技術を
-          <b style={{ color: 'var(--text)', fontWeight: 700 }}>親しみやすいプロダクト</b>
-          へと翻訳し続けます。予測する、創る、出会う、学ぶ——日常のあらゆる意思決定を、テクノロジーで少しだけ賢く、ずっと楽しく。
+          <b style={{ color: 'var(--text)', fontWeight: 700 }}>触って試せる小さなアプリ</b>
+          へと翻訳し、作り方まで動画で開いていきます。仕事も暮らしも、テクノロジーで少しだけ賢く、ずっと楽しく。
         </p>
 
         <div

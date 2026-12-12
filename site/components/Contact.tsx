@@ -82,7 +82,7 @@ export function Contact() {
         <div style={{ fontFamily: 'var(--inter)', fontSize: 12, fontWeight: 700, letterSpacing: '.22em', color: 'var(--cyan)', marginBottom: 22 }}>CONTACT</div>
         <h2 style={{ fontFamily: 'var(--serif)', fontSize: 'clamp(28px,4.6vw,52px)', fontWeight: 700, lineHeight: 1.3, margin: '0 0 20px' }}>お問い合わせ</h2>
         <p style={{ fontSize: 15.5, color: 'var(--sub)', lineHeight: 2, margin: '0 0 40px' }}>
-          取材・協業・採用・各プロダクトに関するお問い合わせは、
+          取材・協業・採用・アーティファクトに関するお問い合わせは、
           <br />
           すべて下記フォームにて承っております。
         </p>
