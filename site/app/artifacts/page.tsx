@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { SubPage } from '@/components/SubPage';
 import { ArtifactCard } from '@/components/ArtifactCard';
+import { LineCta } from '@/components/LineCta';
 import { counts, getArtifacts, getTags } from '@/lib/artifacts';
 
 export const metadata: Metadata = {
@@ -52,6 +53,10 @@ export default async function ArtifactsPage({ searchParams }: { searchParams: Pr
           {list.map((a) => (
             <ArtifactCard key={a.slug} a={a} />
           ))}
+        </div>
+
+        <div style={{ marginTop: 64 }}>
+          <LineCta />
         </div>
       </section>
     </SubPage>

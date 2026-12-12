@@ -17,6 +17,17 @@ export const hero = {
   lead: '合同会社Dは、ブラウザでそのまま動く小さなWebアプリ「アーティファクト」を作り、ひとつずつ動画で解説しています。触って、見て、自分でも作れるようになる場所です。',
 };
 
+// LINE公式アカウントへの誘導（components/LineCta.tsx）。
+// url に友だち追加URL（https://lin.ee/… の形）を入れるとボタンが有効になる。空のあいだは「準備中」表示。
+// アーティファクトごとに別のURLを使いたいときは、lib/artifacts.ts の各項目の line に入れる（そちらが優先）。
+export const line = {
+  url: '',
+  title: '作り方を、LINEで受け取る。',
+  body: '動画で紹介したアプリのプロンプト全文と手順書を、LINEでお送りします。開発がはじめての方でも、同じものを自分で作れます。',
+  button: 'LINEで受け取る',
+  note: '無料・いつでもブロックできます',
+};
+
 export type Value = { no: string; color: string; title: string; body: string };
 
 export const values: Value[] = [

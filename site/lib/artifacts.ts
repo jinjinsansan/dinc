@@ -12,6 +12,7 @@
 //     tags: ['仕事効率化'],            // 一覧ページの絞り込みに使う
 //     url: 'https://…',               // アーティファクトのURL。未公開なら '' （「公開準備中」と表示）
 //     youtube: 'https://youtu.be/…',  // YouTubeのURLか動画ID。未公開なら '' （「動画準備中」と表示）
+//     line: 'https://lin.ee/…',       // 省略可。このアプリ専用のLINE登録URL（どの動画から登録されたか測りたいとき）
 //     points: ['できること1', 'できること2'],   // 省略可。個別ページの箇条書き
 //     body: ['解説の段落1', '解説の段落2'],     // 省略可。個別ページの本文
 //   },
@@ -24,6 +25,7 @@ export type Artifact = {
   tags: string[];
   url: string;
   youtube: string;
+  line?: string;
   points?: string[];
   body?: string[];
 };

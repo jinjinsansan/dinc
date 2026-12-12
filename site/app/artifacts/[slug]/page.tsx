@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { SubPage } from '@/components/SubPage';
 import { ArtifactCard, ArtifactThumb } from '@/components/ArtifactCard';
+import { LineCta } from '@/components/LineCta';
 import { VideoEmbed } from '@/components/VideoEmbed';
 import { artifacts, formatDate, getArtifact, getArtifacts, youtubeId } from '@/lib/artifacts';
 
@@ -71,6 +72,10 @@ export default async function ArtifactPage({ params }: Props) {
             </ul>
           </section>
         )}
+
+        <div style={{ marginTop: 44 }}>
+          <LineCta url={a.line} title="このアプリの作り方を、LINEで受け取る。" compact />
+        </div>
 
         {a.body && a.body.length > 0 && (
           <section style={{ marginTop: 40 }}>
