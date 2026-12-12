@@ -1,22 +1,19 @@
 // 合同会社D（D LLC）コーポレートサイト — コンテンツデータ
 
-export type NavLink = { label: string; en: string; href: string };
+export type NavLink = { label: string; href: string };
 
+// ヘッダーのナビ（トップページの各セクションへ）。お問い合わせは別のボタンで出す
 export const navLinks: NavLink[] = [
-  { label: 'アプリ一覧', en: 'APPS', href: '/#apps' },
-  { label: '作り方を受け取る', en: 'LINE', href: '/#line' },
-  { label: '私たちについて', en: 'ABOUT', href: '/#about' },
-  { label: 'お知らせ', en: 'NEWS', href: '/#news' },
-  { label: 'お問い合わせ', en: 'CONTACT', href: '/#contact' },
+  { label: '事業', href: '/#business' },
+  { label: 'サービス', href: '/#services' },
+  { label: '育成・コミュニティ', href: '/#community' },
+  { label: '発信', href: '/#media' },
+  { label: '会社概要', href: '/#company' },
 ];
 
-// ヒーロー（トップの最初の画面）の文言
-export const hero = {
-  label: '▶ AIでつくる小さなアプリの、解説チャンネル',
-  // 「|」は改行してよい位置（文節の区切り）。画面には出ない
-  title: '小さなAIアプリを、|つくって、|見せる。',
-  lead: '合同会社Dは、ブラウザでそのまま動く小さなWebアプリ「アーティファクト」を作り、ひとつずつ動画で解説しています。触って、見て、自分でも作れるようになる場所です。',
-};
+// YouTubeチャンネルのURL（トップページ「発信」の朱のブロック）。
+// 空のあいだはリンクにしない。URLは要確認。
+export const youtubeChannel = '';
 
 // LINE公式アカウントへの誘導（components/LineCta.tsx）。
 // url に友だち追加URL（https://lin.ee/… の形）を入れるとボタンが有効になる。空のあいだは「準備中」表示。
@@ -28,29 +25,6 @@ export const line = {
   button: 'LINEで受け取る',
   steps: ['アプリを触ってみる', '動画で、作り方の流れを見る', 'LINEのプロンプトで、自分でもつくる'],
 };
-
-export type Value = { no: string; color: string; title: string; body: string };
-
-export const values: Value[] = [
-  {
-    no: 'VALUE 01',
-    color: 'var(--cyan)',
-    title: '翻訳する',
-    body: '難しい技術を、誰もが直感で使えるプロダクトへ。専門知識の壁を、私たちが引き受ける。',
-  },
-  {
-    no: 'VALUE 02',
-    color: 'var(--gold)',
-    title: '正直である',
-    body: '誇張も、過度な期待もあおらない。できること・できないことを、まっすぐ伝える。',
-  },
-  {
-    no: 'VALUE 03',
-    color: 'var(--pink)',
-    title: '楽しくする',
-    body: '学びも意思決定も、ワクワクする体験に。続けたくなる手触りを、何より大切に。',
-  },
-];
 
 export type CompanyRow = { k: string; kj: string; v: string; href?: string };
 

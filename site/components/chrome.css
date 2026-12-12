@@ -1,0 +1,221 @@
+/* ── 全ページ共通のヘッダー・フッター（新デザイン「D は、つくる側に立つ。」） ──
+   色: paper #F4F3EF / ink #0E0E0E / signal #F0501E / on-ink-sub #BDBAB2 / ink-line #2E2D2B */
+
+.dx-header,
+.dx-footer {
+  font-family: var(--sans), 'Hiragino Sans', system-ui, sans-serif;
+  font-feature-settings: 'palt' 1;
+  line-height: 1.85;
+}
+.dx-header :focus-visible,
+.dx-footer :focus-visible {
+  outline: 2px solid #f0501e;
+  outline-offset: 3px;
+}
+
+/* ヘッダー（高さ80・固定しない） */
+.dx-header {
+  position: relative;
+  z-index: 5;
+  background: #f4f3ef;
+  color: #0e0e0e;
+  padding: 0 clamp(20px, 4vw, 64px);
+}
+.dx-header-in {
+  max-width: 1312px;
+  margin: 0 auto;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.dx-logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  color: #0e0e0e;
+  text-decoration: none;
+}
+.dx-logo-text {
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+
+/* ロゴマーク（縦棒＋曲線のD） */
+.dx-mark {
+  display: flex;
+  gap: 3px;
+  height: 26px;
+}
+.dx-mark-bar {
+  width: 6px;
+  background: #0e0e0e;
+}
+.dx-mark-curve {
+  width: 16px;
+  border: 6px solid #f0501e;
+  border-left: 0;
+  border-radius: 0 99px 99px 0;
+}
+.dx-mark-sm {
+  height: 20px;
+}
+.dx-mark-sm .dx-mark-bar {
+  width: 5px;
+  background: #f4f3ef;
+}
+.dx-mark-sm .dx-mark-curve {
+  width: 12px;
+  border-width: 5px;
+  border-left: 0;
+}
+
+/* PCのナビ */
+.dx-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(4px, 1vw, 16px);
+}
+.dx-navlink {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #0e0e0e;
+  text-decoration: none;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+.dx-cta {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 22px;
+  margin-left: 8px;
+  border-radius: 999px;
+  background: #0e0e0e;
+  color: #f4f3ef;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* スマホのメニュー */
+.dx-menu-btn {
+  display: none;
+  min-height: 44px;
+  min-width: 88px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #0e0e0e;
+  color: #f4f3ef;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.dx-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 20px 28px;
+  background: #0e0e0e;
+  color: #f4f3ef;
+}
+.dx-panel-link {
+  display: flex;
+  align-items: center;
+  min-height: 60px;
+  border-bottom: 1px solid #2e2d2b;
+  font-size: 20px;
+  font-weight: 700;
+  color: #f4f3ef;
+  text-decoration: none;
+}
+.dx-panel-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  margin-top: 20px;
+  border-radius: 999px;
+  background: #f0501e;
+  color: #0e0e0e;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 860px) {
+  .dx-nav {
+    display: none;
+  }
+  .dx-menu-btn {
+    display: block;
+  }
+}
+@media (min-width: 861px) {
+  .dx-panel {
+    display: none;
+  }
+}
+
+/* フッター */
+.dx-footer {
+  background: #0e0e0e;
+  color: #bdbab2;
+  padding: 40px clamp(20px, 4vw, 64px);
+}
+.dx-footer-in {
+  max-width: 1312px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 40px;
+}
+.dx-footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  color: #f4f3ef;
+}
+.dx-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+.dx-footer-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  color: #bdbab2;
+  text-decoration: none;
+}
+.dx-copy {
+  font-size: 12px;
+}
+
+@media (hover: hover) {
+  .dx-navlink:hover {
+    text-decoration: underline;
+  }
+  .dx-cta:hover {
+    background: #f0501e;
+    color: #0e0e0e;
+  }
+  .dx-footer-nav a:hover {
+    color: #f4f3ef;
+  }
+}

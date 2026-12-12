@@ -65,41 +65,42 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="da-sec da-yellow da-rule-t">
-      <div className="da-wrap da-contact-in">
-        <div style={{ flex: '1 1 340px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <h2 className="da-disp" style={{ margin: 0, fontSize: 'clamp(26px, 3.2vw, 42px)', lineHeight: 1.3 }}>お問い合わせ</h2>
-          <p style={{ margin: 0, fontWeight: 500 }}>
-            取材・協業・採用・アプリに関するお問い合わせは、すべて下記フォームにて承っております。
+    <section id="contact-form" className="dt-sec">
+      <div className="dt-in dt-form-in">
+        <div className="dt-col dt-form-intro">
+          <p className="dt-label">お問い合わせフォーム</p>
+          <p className="dt-sub">
+            協業・取材・採用・サービスに関するお問い合わせは、こちらのフォームで承っています。内容を確認のうえ、ご連絡いたします。
           </p>
         </div>
-        <form onSubmit={submit} noValidate className="da-form">
+        <form onSubmit={submit} noValidate className="dt-form">
           <input type="text" name="website" value={website} onChange={(e) => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: -9999, width: 1, height: 1, opacity: 0 }} />
           <label>
             お名前
-            <input className="da-input" name="name" autoComplete="name" maxLength={100} value={name} onChange={(e) => setName(e.target.value)} placeholder="山田 太郎" />
+            <input className="dt-input" name="name" autoComplete="name" maxLength={100} value={name} onChange={(e) => setName(e.target.value)} placeholder="山田 太郎" />
           </label>
           <label>
             メール
-            <input className="da-input" name="email" autoComplete="email" maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder="you@example.com" />
+            <input className="dt-input" name="email" autoComplete="email" maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder="you@example.com" />
           </label>
-          <fieldset className="da-full">
+          <fieldset className="dt-full">
             <legend>種別</legend>
-            <div className="da-row-sm">
+            <div className="dt-topic-btns">
               {contactTopics.map((t) => (
-                <button key={t} type="button" className="da-topic" aria-pressed={topic === t} onClick={() => setTopic(t)}>
+                <button key={t} type="button" className="dt-topic" aria-pressed={topic === t} onClick={() => setTopic(t)}>
                   {t}
                 </button>
               ))}
             </div>
           </fieldset>
-          <label className="da-full">
+          <label className="dt-full">
             内容
-            <textarea className="da-input" name="message" maxLength={5000} value={msg} onChange={(e) => setMsg(e.target.value)} rows={4} placeholder="お問い合わせ内容をご記入ください" style={{ resize: 'vertical' }} />
+            <textarea className="dt-input" name="message" maxLength={5000} value={msg} onChange={(e) => setMsg(e.target.value)} rows={5} placeholder="お問い合わせ内容をご記入ください" style={{ resize: 'vertical' }} />
           </label>
-          <div className="da-full">
-            <button type="submit" className="da-btn da-btn-ink" disabled={sending} style={{ cursor: sending ? 'wait' : 'pointer', opacity: sending ? 0.6 : 1 }}>
-              {sending ? '送信中…' : '送信する'}
+          <div className="dt-full">
+            <button type="submit" className="dt-btn dt-btn-ink" disabled={sending}>
+              <span>{sending ? '送信中…' : '送信する'}</span>
+              {!sending && <span aria-hidden="true">→</span>}
             </button>
           </div>
         </form>

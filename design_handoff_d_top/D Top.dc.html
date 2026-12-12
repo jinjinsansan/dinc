@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#DCDAD4} a{color:#0E0E0E} a:hover{color:#0E0E0E}</style>
+</helmet>
+<section style="padding:80px; display:flex; flex-direction:column; gap:40px; font-family:'Zen Kaku Gothic New',sans-serif; color:#0E0E0E;">
+  <div id="2a" style="display:flex; flex-direction:column; gap:28px;">
+    <div style="display:flex; align-items:center; gap:16px;">
+      <span style="padding:4px 12px; border-radius:999px; background:#0E0E0E; color:#F4F3EF; font-weight:700; font-size:15px;">2a</span>
+      <h1 style="margin:0; font-size:28px; font-weight:900; letter-spacing:-.02em;">D は、つくる側に立つ。</h1>
+      <p style="margin:0; font-size:16px; color:#3A3935;">ねらい：社名の「D」を、縦の線＝人と曲線＝プロダクトに分けて描き、会社の考え方そのものを図形にする。</p>
+    </div>
+    <div style="display:flex; gap:64px; align-items:flex-start;">
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <p style="margin:0; font-size:14px; font-weight:700;">PC　1440</p>
+        <div style="width:1440px; background:#F4F3EF; box-shadow:0 0 0 1px #BDBAB2;">
+          <dc-import name="Top-Stand" hint-size="1440px,7200px"></dc-import>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <p style="margin:0; font-size:14px; font-weight:700;">スマホ　390</p>
+        <div style="width:390px; background:#F4F3EF; box-shadow:0 0 0 1px #BDBAB2;">
+          <dc-import name="Top-Stand" compact="{{ true }}" hint-size="390px,9000px"></dc-import>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</x-dc>
+</body>
+</html>

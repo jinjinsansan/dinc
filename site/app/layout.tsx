@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from 'next';
-import { Dela_Gothic_One, DotGothic16, Zen_Kaku_Gothic_New } from 'next/font/google';
+import { Zen_Kaku_Gothic_New } from 'next/font/google';
 import './globals.css';
 
-// 本文
+// 書体はこれ1つ（下層ページの旧書体は components/legacyFonts.ts）
 const zen = Zen_Kaku_Gothic_New({
   subsets: ['latin'],
   weight: ['400', '500', '700', '900'],
@@ -10,30 +10,19 @@ const zen = Zen_Kaku_Gothic_New({
   display: 'swap',
 });
 
-// 見出し
-const dela = Dela_Gothic_One({
-  subsets: ['latin'],
-  weight: '400',
-  variable: '--disp',
-  display: 'swap',
-});
-
-// 番号・ラベル
-const dot = DotGothic16({
-  subsets: ['latin'],
-  weight: '400',
-  variable: '--pix',
-  display: 'swap',
-});
+// タイトルと説明は、トップページのヒーローの文言から取っている（要確認）
+const TITLE = '合同会社D（D LLC）— D は、つくる側に立つ。';
+const DESCRIPTION =
+  '合同会社Dは、AIを使う個人開発の会社です。つくれる人を育て、その仲間と一緒に、自社のアプリやSaaSを企画・開発・運営しています。';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.d-llc.net'),
-  title: '合同会社D（D LLC）— 小さなAIアプリを、つくって、見せる。',
-  description: '合同会社Dは、ブラウザでそのまま動く小さなWebアプリ「アーティファクト」を作り、ひとつずつ動画で解説しています。',
-  keywords: ['合同会社D', 'D LLC', 'AI', 'AIアプリ', 'Webアプリ', 'アーティファクト', '解説動画'],
+  title: TITLE,
+  description: DESCRIPTION,
+  keywords: ['合同会社D', 'D LLC', 'AI', '個人開発', '個人開発者', 'コミュニティ', 'アプリ', 'SaaS'],
   openGraph: {
-    title: '合同会社D（D LLC）— 小さなAIアプリを、つくって、見せる。',
-    description: '合同会社Dは、ブラウザでそのまま動く小さなWebアプリ「アーティファクト」を作り、ひとつずつ動画で解説しています。',
+    title: TITLE,
+    description: DESCRIPTION,
     type: 'website',
     locale: 'ja_JP',
     siteName: 'D LLC',
@@ -41,7 +30,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: '合同会社D（D LLC）',
-    description: '小さなAIアプリ「アーティファクト」と、その解説動画。',
+    description: DESCRIPTION,
   },
   icons: {
     icon: '/favicon.svg',
@@ -49,14 +38,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#ffe14a',
+  themeColor: '#F4F3EF',
   width: 'device-width',
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ja" className={`${zen.variable} ${dela.variable} ${dot.variable}`}>
+    <html lang="ja" className={zen.variable}>
       <body>{children}</body>
     </html>
   );
