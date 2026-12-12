@@ -3,17 +3,18 @@
 export type NavLink = { label: string; en: string; href: string };
 
 export const navLinks: NavLink[] = [
-  { label: '私たちについて', en: 'ABOUT', href: '#about' },
-  { label: 'アーティファクト', en: 'ARTIFACTS', href: '#artifacts' },
-  { label: '会社概要', en: 'COMPANY', href: '#company' },
-  { label: 'ニュース', en: 'NEWS', href: '#news' },
-  { label: '記事', en: 'ARTICLES', href: '/articles' },
+  { label: 'アプリ一覧', en: 'APPS', href: '/#apps' },
+  { label: '作り方を受け取る', en: 'LINE', href: '/#line' },
+  { label: '私たちについて', en: 'ABOUT', href: '/#about' },
+  { label: 'お知らせ', en: 'NEWS', href: '/#news' },
+  { label: 'お問い合わせ', en: 'CONTACT', href: '/#contact' },
 ];
 
-// ヒーローの見出し。最後の行だけ水色になる。
-// ほかの候補: ['触って、見て、', 'わかるAI。'] ／ ['AIで、個人の', '「できる」を増やす。']（以前のコピー）
+// ヒーロー（トップの最初の画面）の文言
 export const hero = {
-  titleLines: ['小さなAIアプリを、', 'つくって、見せる。'],
+  label: '▶ AIでつくる小さなアプリの、解説チャンネル',
+  // 「|」は改行してよい位置（文節の区切り）。画面には出ない
+  title: '小さなAIアプリを、|つくって、|見せる。',
   lead: '合同会社Dは、ブラウザでそのまま動く小さなWebアプリ「アーティファクト」を作り、ひとつずつ動画で解説しています。触って、見て、自分でも作れるようになる場所です。',
 };
 
@@ -22,10 +23,10 @@ export const hero = {
 // アーティファクトごとに別のURLを使いたいときは、lib/artifacts.ts の各項目の line に入れる（そちらが優先）。
 export const line = {
   url: '',
-  title: '作り方を、LINEで受け取る。',
-  body: '動画で紹介したアプリのプロンプト全文と手順書を、LINEでお送りします。開発がはじめての方でも、同じものを自分で作れます。',
+  title: '作り方は、|まるごと|持って帰れる。',
+  body: '動画で紹介したアプリのプロンプトと手順書を、LINEで無料でお届けします。いつでもブロックできます。',
   button: 'LINEで受け取る',
-  note: '無料・いつでもブロックできます',
+  steps: ['アプリを触ってみる', '動画で、作り方の流れを見る', 'LINEのプロンプトで、自分でもつくる'],
 };
 
 export type Value = { no: string; color: string; title: string; body: string };
@@ -98,33 +99,12 @@ export const news: NewsItem[] = [
   },
 ];
 
-export type FooterCol = { title: string; links: { label: string; href: string }[] };
-
-export const footerCols: FooterCol[] = [
-  {
-    title: 'CONTENTS',
-    links: [
-      { label: 'アーティファクト', href: '/artifacts' },
-      { label: '記事', href: '/articles' },
-      { label: 'OSS集', href: '/oss' },
-      { label: '個人開発タイプ診断', href: '/shindan' },
-    ],
-  },
-  {
-    title: 'COMPANY',
-    links: [
-      { label: '私たちについて', href: '/#about' },
-      { label: '会社概要', href: '/#company' },
-      { label: 'ニュース', href: '/#news' },
-      { label: 'お問い合わせ', href: '/#contact' },
-    ],
-  },
-  {
-    title: 'LEGAL',
-    links: [
-      { label: 'プライバシーポリシー', href: '/privacy' },
-    ],
-  },
+export const footerLinks: { label: string; href: string }[] = [
+  { label: 'アプリ一覧', href: '/artifacts' },
+  { label: '記事', href: '/articles' },
+  { label: 'OSS集', href: '/oss' },
+  { label: 'タイプ診断', href: '/shindan' },
+  { label: 'プライバシーポリシー', href: '/privacy' },
 ];
 
-export const contactTopics = ['協業・取材', '採用', 'アーティファクト', 'その他'];
+export const contactTopics = ['協業・取材', '採用', 'アプリについて', 'その他'];

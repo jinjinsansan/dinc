@@ -1,29 +1,43 @@
-import { SectionHead } from './SectionHead';
-import { news } from '@/lib/data';
+import { company, news } from '@/lib/data';
 
+/** お知らせ（左）と会社のこと（右）を並べる */
 export function News() {
   return (
-    <section id="news" style={{ padding: '120px 30px', borderBottom: '1px solid var(--line)' }}>
-      <div style={{ maxWidth: 1000, margin: '0 auto' }}>
-        <SectionHead no="04" en="NEWS" mb={40} />
-        <div style={{ borderTop: '1px solid var(--line)' }}>
-          {news.map((n) => {
-            const external = n.href?.startsWith('http');
-            return (
-              <a
-                key={n.title}
-                href={n.href}
-                {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                className="dc-news-row"
-                style={{ display: 'grid', gridTemplateColumns: '130px 110px 1fr auto', gap: 22, alignItems: 'center', padding: '22px 6px', borderBottom: '1px solid var(--line)', cursor: n.href ? 'pointer' : 'default', textDecoration: 'none' }}
-              >
-                <span style={{ fontFamily: 'var(--inter)', fontSize: 13, fontWeight: 600, color: 'var(--dim)' }}>{n.date}</span>
-                <span className="dc-news-cat" style={{ fontSize: 11, fontWeight: 700, color: n.catColor, background: n.catBg, borderRadius: 6, padding: '4px 10px', textAlign: 'center' }}>{n.cat}</span>
-                <span className="dc-news-title" style={{ fontSize: 15, fontWeight: 500, color: 'var(--text)' }}>{n.title}</span>
-                <span className="dc-news-arrow" style={{ color: 'var(--faint)' }}>{n.href ? (external ? '↗' : '→') : ''}</span>
-              </a>
-            );
-          })}
+    <section id="news" className="da-sec">
+      <div className="da-wrap da-two">
+        <div style={{ flex: '1 1 440px' }}>
+          <h2 className="da-disp da-h3">お知らせ</h2>
+          <ul className="da-news">
+            {news.map((n) => {
+              const body = (
+                <>
+                  <span className="da-pix">{n.date}</span>
+                  <span>{n.title}</span>
+                </>
+              );
+              const external = n.href?.startsWith('http');
+              return (
+                <li key={n.date + n.title}>
+                  {n.href ? (
+                    <a href={n.href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>{body}</a>
+                  ) : (
+                    <div>{body}</div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+        <div id="company" style={{ flex: '1 1 380px' }}>
+          <h2 className="da-disp da-h3">会社のこと</h2>
+          <dl className="da-company">
+            {company.map((c) => (
+              <div key={c.k} style={{ display: 'contents' }}>
+                <dt>{c.kj}</dt>
+                <dd>{c.href ? <a href={c.href} className="da-link">{c.v}</a> : c.v}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

@@ -33,12 +33,13 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             transform: 'translateX(-50%)',
             zIndex: 90,
             background: 'var(--navy)',
-            color: '#fff',
+            color: 'var(--yellow)',
             padding: '13px 26px',
             borderRadius: 999,
             fontSize: 14,
             fontWeight: 700,
-            boxShadow: '0 16px 40px rgba(11,31,58,.35)',
+            border: '2px solid var(--yellow)',
+            maxWidth: 'calc(100vw - 32px)',
             animation: 'dcToast .25s ease',
           }}
         >

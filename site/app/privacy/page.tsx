@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { GradientDefs, Logo } from '@/components/Logo';
+import { Header } from '@/components/Header';
 import { ToastProvider } from '@/components/Toast';
 import { Footer } from '@/components/Footer';
 
@@ -114,13 +114,7 @@ const sections: Sec[] = [
 export default function PrivacyPage() {
   return (
     <ToastProvider>
-      <GradientDefs />
-      <header style={{ background: 'var(--navy)', padding: '20px 30px' }}>
-        <a href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 11, textDecoration: 'none' }}>
-          <Logo size={30} bordered />
-          <span style={{ fontFamily: 'var(--inter)', fontWeight: 800, fontSize: 18, color: '#fff' }}>D LLC</span>
-        </a>
-      </header>
+      <Header />
       <main style={{ background: 'var(--paper)', padding: '80px 30px 110px' }}>
         <article className="dc-legal" style={{ maxWidth: 760, margin: '0 auto' }}>
           <div style={{ fontFamily: 'var(--inter)', fontSize: 12, fontWeight: 700, letterSpacing: '.18em', color: 'var(--cyan)', marginBottom: 12 }}>

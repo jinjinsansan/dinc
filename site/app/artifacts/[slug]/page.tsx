@@ -4,7 +4,7 @@ import { SubPage } from '@/components/SubPage';
 import { ArtifactCard, ArtifactThumb } from '@/components/ArtifactCard';
 import { LineCta } from '@/components/LineCta';
 import { VideoEmbed } from '@/components/VideoEmbed';
-import { artifacts, formatDate, getArtifact, getArtifacts, youtubeId } from '@/lib/artifacts';
+import { artifacts, episodeNo, formatDate, getArtifact, getArtifacts, statusLabel, youtubeId } from '@/lib/artifacts';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -32,65 +32,58 @@ export default async function ArtifactPage({ params }: Props) {
 
   return (
     <SubPage>
-      <article style={{ maxWidth: 860, margin: '0 auto', padding: '56px 24px 80px' }}>
-        <a href="/artifacts" style={{ fontSize: 13, fontWeight: 700, color: '#1a86a8', textDecoration: 'none' }}>← アーティファクト一覧</a>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', margin: '22px 0 12px' }}>
-          <time dateTime={a.date} style={{ fontFamily: 'var(--inter)', fontSize: 13, fontWeight: 600, color: 'var(--dim)' }}>{formatDate(a.date)}</time>
-          {a.tags.map((t) => (
-            <a key={t} href={`/artifacts?tag=${encodeURIComponent(t)}`} style={{ fontSize: 12, fontWeight: 700, color: '#1a86a8', background: 'rgba(34,184,230,.12)', borderRadius: 6, padding: '2px 9px', textDecoration: 'none' }}>
-              {t}
-            </a>
-          ))}
-        </div>
-        <h1 style={{ fontFamily: 'var(--serif)', fontSize: 'clamp(26px,4.2vw,42px)', fontWeight: 700, lineHeight: 1.35, margin: '0 0 16px' }}>{a.title}</h1>
-        <p style={{ fontSize: 16.5, lineHeight: 1.95, color: 'var(--sub)', margin: '0 0 30px' }}>{a.summary}</p>
+      <article className="da-page">
+        <div style={{ maxWidth: 860, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 24 }}>
+          <a href="/artifacts" className="da-link" style={{ alignSelf: 'flex-start', minHeight: 44, display: 'inline-flex', alignItems: 'center' }}>← アプリ一覧</a>
+          <div className="da-chips" style={{ alignItems: 'center' }}>
+            <span className="da-pix" style={{ fontSize: 15, marginRight: 6 }}>{episodeNo(a)}　{formatDate(a.date)}</span>
+            <span className="da-chip">{a.category}</span>
+            <span className="da-chip da-chip-ink">{statusLabel(a)}</span>
+          </div>
+          <h1 className="da-disp da-h1">{a.title}</h1>
+          <p style={{ margin: 0, fontSize: 17, fontWeight: 500 }}>{a.summary}</p>
 
-        {id ? <VideoEmbed id={id} title={a.title} /> : <ArtifactThumb a={a} radius={18} />}
+          {id ? <VideoEmbed id={id} title={a.title} /> : <ArtifactThumb a={a} />}
 
-        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', margin: '26px 0 0' }}>
-          {a.url ? (
-            <a href={a.url} target="_blank" rel="noopener noreferrer" className="dc-btn" style={{ fontSize: 15, fontWeight: 700, padding: '15px 30px', borderRadius: 999, background: 'var(--cyan)', color: 'var(--navy-deep)', textDecoration: 'none' }}>
-              このアーティファクトを使ってみる ↗
-            </a>
-          ) : (
-            <span style={{ fontSize: 15, fontWeight: 700, padding: '15px 30px', borderRadius: 999, background: 'var(--paper2)', color: 'var(--dim)' }}>アーティファクトは公開準備中です</span>
+          <div className="da-row">
+            {a.url ? (
+              <a href={a.url} target="_blank" rel="noopener noreferrer" className="da-btn da-btn-ink">このアプリを使ってみる</a>
+            ) : (
+              <span className="da-btn da-btn-muted da-btn-off">アプリは公開準備中です</span>
+            )}
+            {id && (
+              <a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer" className="da-btn da-btn-line">YouTubeで見る</a>
+            )}
+          </div>
+
+          {a.points && a.points.length > 0 && (
+            <section className="da-box">
+              <h2 className="da-pix" style={{ margin: '0 0 10px', fontSize: 16, color: 'var(--sub)' }}>できること</h2>
+              <ul style={{ margin: 0, paddingLeft: '1.3em', fontSize: 16, fontWeight: 500, lineHeight: 2 }}>
+                {a.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+            </section>
           )}
-          {id && (
-            <a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer" className="dc-btn" style={{ fontSize: 15, fontWeight: 700, padding: '15px 30px', borderRadius: 999, border: '1px solid var(--line)', background: 'var(--surface)', color: 'var(--text)', textDecoration: 'none' }}>
-              YouTubeで見る ↗
-            </a>
-          )}
-        </div>
 
-        {a.points && a.points.length > 0 && (
-          <section style={{ marginTop: 48, background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: 18, padding: '26px 30px' }}>
-            <h2 style={{ fontFamily: 'var(--inter)', fontSize: 12, fontWeight: 700, letterSpacing: '.16em', color: 'var(--dim)', margin: '0 0 14px' }}>できること</h2>
-            <ul style={{ margin: 0, paddingLeft: '1.3em', fontSize: 15.5, lineHeight: 2.1 }}>
-              {a.points.map((p) => (
-                <li key={p}>{p}</li>
+          <LineCta url={a.line} title="このアプリの作り方を、|LINEで受け取る。" />
+
+          {a.body && a.body.length > 0 && (
+            <section>
+              {a.body.map((p, i) => (
+                <p key={i} style={{ fontSize: 16, lineHeight: 2, margin: '0 0 1.2em' }}>{p}</p>
               ))}
-            </ul>
-          </section>
-        )}
-
-        <div style={{ marginTop: 44 }}>
-          <LineCta url={a.line} title="このアプリの作り方を、LINEで受け取る。" compact />
+            </section>
+          )}
         </div>
-
-        {a.body && a.body.length > 0 && (
-          <section style={{ marginTop: 40 }}>
-            {a.body.map((p, i) => (
-              <p key={i} style={{ fontSize: 16, lineHeight: 2.1, margin: '0 0 1.4em' }}>{p}</p>
-            ))}
-          </section>
-        )}
       </article>
 
       {others.length > 0 && (
-        <section style={{ borderTop: '1px solid var(--line)', background: 'var(--surface)', padding: '64px 24px 90px' }}>
-          <div style={{ maxWidth: 1180, margin: '0 auto' }}>
-            <h2 style={{ fontFamily: 'var(--serif)', fontSize: 24, fontWeight: 700, margin: '0 0 26px' }}>ほかのアーティファクト</h2>
-            <div className="dc-artifact-grid">
+        <section className="da-sec da-rule-t">
+          <div className="da-wrap" style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
+            <h2 className="da-disp da-h3">ほかのアプリ</h2>
+            <div className="da-grid">
               {others.map((o) => (
                 <ArtifactCard key={o.slug} a={o} />
               ))}

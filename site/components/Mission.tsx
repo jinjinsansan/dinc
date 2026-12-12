@@ -1,31 +1,21 @@
-import { SectionHead } from './SectionHead';
+import { Phrases } from './Phrases';
 import { values } from '@/lib/data';
 
 export function Mission() {
   return (
-    <section id="about" style={{ padding: '130px 30px', borderBottom: '1px solid var(--line)' }}>
-      <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-        <SectionHead no="02" en="MISSION" />
-        <h2 style={{ fontFamily: 'var(--serif)', fontSize: 'clamp(30px,4.6vw,56px)', lineHeight: 1.35, fontWeight: 700, letterSpacing: '-.01em', margin: 0, maxWidth: '20em' }}>
-          テクノロジーを、
-          <br />
-          誰もが使える<span style={{ color: 'var(--cyan)' }}>「力」</span>に。
-        </h2>
-        <p style={{ margin: '38px 0 0', fontSize: 17, lineHeight: 2.1, color: 'var(--sub)', maxWidth: '42em' }}>
-          専門知識や資本がなくても、AIがあれば誰もが「作れる側・選べる側」に立てる時代になりました。合同会社Dは、その変化を一人ひとりの手元に届けるために、難しい技術を
-          <b style={{ color: 'var(--text)', fontWeight: 700 }}>触って試せる小さなアプリ</b>
-          へと翻訳し、作り方まで動画で開いていきます。仕事も暮らしも、テクノロジーで少しだけ賢く、ずっと楽しく。
-        </p>
-
-        <div
-          className="dc-grid-3"
-          style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 1, background: 'var(--line)', border: '1px solid var(--line)', borderRadius: 18, overflow: 'hidden', marginTop: 64 }}
-        >
+    <section id="about" className="da-sec da-rule-b">
+      <div className="da-wrap" style={{ display: 'flex', flexDirection: 'column', gap: 48 }}>
+        <div>
+          <p className="da-pix da-label">MISSION</p>
+          <h2 className="da-disp" style={{ margin: 0, fontSize: 'clamp(28px, 4.2vw, 58px)', lineHeight: 1.3, maxWidth: '18em' }}>
+            <Phrases text="むずかしい技術を、|さわれる|小さなアプリにする。" />
+          </h2>
+        </div>
+        <div className="da-values">
           {values.map((v) => (
-            <div key={v.no} style={{ background: 'var(--surface)', padding: '38px 30px' }}>
-              <div style={{ fontFamily: 'var(--inter)', fontSize: 12, fontWeight: 700, letterSpacing: '.14em', color: v.color, marginBottom: 18 }}>{v.no}</div>
-              <h3 style={{ fontFamily: 'var(--serif)', fontSize: 23, fontWeight: 700, margin: '0 0 14px', lineHeight: 1.4 }}>{v.title}</h3>
-              <p style={{ fontSize: 14, lineHeight: 1.9, color: 'var(--sub)', margin: 0 }}>{v.body}</p>
+            <div key={v.title}>
+              <h3 className="da-disp" style={{ margin: 0 }}>{v.title}</h3>
+              <p>{v.body}</p>
             </div>
           ))}
         </div>

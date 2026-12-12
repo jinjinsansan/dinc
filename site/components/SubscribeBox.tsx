@@ -41,7 +41,7 @@ export function SubscribeBox({ next, variant = 'gate' }: Props) {
         boxShadow: gate ? '0 -60px 60px -20px var(--paper)' : undefined,
       }}
     >
-      <div style={{ fontFamily: 'var(--inter)', fontSize: 11, fontWeight: 700, letterSpacing: '.18em', color: 'var(--cyan)', marginBottom: 10 }}>
+      <div style={{ fontFamily: 'var(--inter)', fontSize: 11, fontWeight: 700, letterSpacing: '.18em', color: 'var(--yellow)', marginBottom: 10 }}>
         MEMBERS ONLY
       </div>
       <h3 style={{ fontFamily: 'var(--serif)', fontSize: gate ? 22 : 19, fontWeight: 700, margin: '0 0 10px', lineHeight: 1.5 }}>
@@ -80,7 +80,7 @@ export function SubscribeBox({ next, variant = 'gate' }: Props) {
             type="submit"
             className="dc-btn"
             disabled={state === 'sending'}
-            style={{ flex: '0 0 auto', padding: '14px 24px', borderRadius: 12, border: 'none', background: 'var(--cyan)', color: 'var(--navy-deep)', fontWeight: 800, fontSize: 15, cursor: 'pointer', opacity: state === 'sending' ? 0.6 : 1 }}
+            style={{ flex: '0 0 auto', padding: '14px 24px', borderRadius: 12, border: 'none', background: 'var(--yellow)', color: 'var(--navy-deep)', fontWeight: 800, fontSize: 15, cursor: 'pointer', opacity: state === 'sending' ? 0.6 : 1 }}
           >
             {state === 'sending' ? '送信中…' : '無料で登録する'}
           </button>

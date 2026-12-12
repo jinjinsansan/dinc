@@ -1,25 +1,28 @@
 import type { Metadata, Viewport } from 'next';
-import { Noto_Sans_JP, Noto_Serif_JP, Inter } from 'next/font/google';
+import { Dela_Gothic_One, DotGothic16, Zen_Kaku_Gothic_New } from 'next/font/google';
 import './globals.css';
 
-const notoSans = Noto_Sans_JP({
+// 本文
+const zen = Zen_Kaku_Gothic_New({
   subsets: ['latin'],
-  weight: ['400', '500', '700'],
+  weight: ['400', '500', '700', '900'],
   variable: '--sans',
   display: 'swap',
 });
 
-const notoSerif = Noto_Serif_JP({
+// 見出し
+const dela = Dela_Gothic_One({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--serif',
+  weight: '400',
+  variable: '--disp',
   display: 'swap',
 });
 
-const inter = Inter({
+// 番号・ラベル
+const dot = DotGothic16({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800', '900'],
-  variable: '--inter',
+  weight: '400',
+  variable: '--pix',
   display: 'swap',
 });
 
@@ -27,7 +30,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.d-llc.net'),
   title: '合同会社D（D LLC）— 小さなAIアプリを、つくって、見せる。',
   description: '合同会社Dは、ブラウザでそのまま動く小さなWebアプリ「アーティファクト」を作り、ひとつずつ動画で解説しています。',
-  keywords: ['合同会社D', 'D LLC', 'AI', 'アーティファクト', 'Webアプリ', '解説動画'],
+  keywords: ['合同会社D', 'D LLC', 'AI', 'AIアプリ', 'Webアプリ', 'アーティファクト', '解説動画'],
   openGraph: {
     title: '合同会社D（D LLC）— 小さなAIアプリを、つくって、見せる。',
     description: '合同会社Dは、ブラウザでそのまま動く小さなWebアプリ「アーティファクト」を作り、ひとつずつ動画で解説しています。',
@@ -46,14 +49,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0b1f3a',
+  themeColor: '#ffe14a',
   width: 'device-width',
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ja" className={`${notoSans.variable} ${notoSerif.variable} ${inter.variable}`}>
+    <html lang="ja" className={`${zen.variable} ${dela.variable} ${dot.variable}`}>
       <body>{children}</body>
     </html>
   );
