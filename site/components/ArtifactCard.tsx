@@ -1,4 +1,5 @@
-import { type Artifact, episodeNo, statusLabel, tileColors, youtubeId, youtubeThumb } from '@/lib/artifacts';
+import { type Artifact, episodeNo, playLabel, statusLabel, tileColors, videoOf, youtubeThumb, youtubeWatch } from '@/lib/artifacts';
+import { YtThumb } from './YtThumb';
 
 function PlayMark({ size }: { size: number }) {
   return (
@@ -11,27 +12,25 @@ function PlayMark({ size }: { size: number }) {
 }
 
 /**
- * サムネイル。優先順は ① thumb の画像 ② YouTube のサムネイル ③ 色地のタイル。
- * 画像に文字が描いてあるとき（thumbHasTitle / YouTube）は、番号と名前を重ねない。
+ * サムネイル。動画が公開済みなら YouTube のサムネイル。
+ * 公開前（または画像が出ないとき）は仮の画像：thumb の絵、無ければ番号と名前を書いた色地のタイル。
  */
 export function ArtifactThumb({ a, hero = false, href }: { a: Artifact; hero?: boolean; href?: string }) {
-  const id = youtubeId(a.youtube);
-  const img = a.thumb || (id ? youtubeThumb(id) : '');
-  const overlay = a.thumb ? !a.thumbHasTitle : !id;
+  const v = videoOf(a);
   const tile = tileColors(a);
-  const fg = img ? '#FFFFFF' : tile.fg;
   const cls = `da-thumb${hero ? ' da-thumb-hero' : ''}`;
-  const inner = (
+  const placeholder = (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      {img && <img src={img} alt="" loading={hero ? 'eager' : 'lazy'} />}
-      {overlay && (
-        <>
-          <span className="da-pix da-thumb-no" style={{ color: img ? 'var(--yellow)' : fg }}>{episodeNo(a)}</span>
-          <span className={`da-disp da-thumb-name ${img ? 'da-thumb-name-top' : 'da-thumb-name-bottom'}`} style={{ color: fg }}>{a.title}</span>
-        </>
-      )}
-      <PlayMark size={hero ? 18 : 12} />
+      {a.thumb && <img src={a.thumb} alt="" loading={hero ? 'eager' : 'lazy'} />}
+      <span className="da-pix da-thumb-no" style={{ color: a.thumb ? 'var(--yellow)' : tile.fg }}>{episodeNo(a)}</span>
+      <span className={`da-disp da-thumb-name ${a.thumb ? 'da-thumb-name-top' : 'da-thumb-name-bottom'}`} style={{ color: a.thumb ? '#FFFFFF' : tile.fg }}>{a.title}</span>
+    </>
+  );
+  const inner = (
+    <>
+      {v.state === 'public' ? <YtThumb src={youtubeThumb(v.id)} eager={hero}>{placeholder}</YtThumb> : placeholder}
+      {v.state === 'public' ? <PlayMark size={hero ? 18 : 12} /> : v.state === 'soon' && <span className="da-thumb-soon">近日公開</span>}
     </>
   );
   const style = { background: tile.bg };
@@ -42,9 +41,28 @@ export function ArtifactThumb({ a, hero = false, href }: { a: Artifact; hero?: b
   );
 }
 
+/** 「すぐ遊ぶ」（アーティファクト）と「動画を見る」（YouTube）の2つのボタン */
+export function ArtifactButtons({ a, small = false }: { a: Artifact; small?: boolean }) {
+  const v = videoOf(a);
+  const sz = small ? ' da-btn-sm' : '';
+  return (
+    <div className="da-acts">
+      {a.url ? (
+        <a href={a.url} target="_blank" rel="noopener noreferrer" className={`da-btn${sz} da-btn-ink`}>{playLabel(a)}</a>
+      ) : (
+        <span className={`da-btn${sz} da-btn-muted da-btn-off`}>公開準備中</span>
+      )}
+      {v.state === 'public' ? (
+        <a href={youtubeWatch(v.id)} target="_blank" rel="noopener noreferrer" className={`da-btn${sz} da-btn-line`}>動画を見る</a>
+      ) : (
+        <span className={`da-btn${sz} da-btn-muted da-btn-off`}>{v.state === 'soon' ? `動画は ${v.when} 公開` : '動画は準備中'}</span>
+      )}
+    </div>
+  );
+}
+
 export function ArtifactCard({ a }: { a: Artifact }) {
   const href = `/artifacts/${a.slug}`;
-  const hasVideo = !!youtubeId(a.youtube);
   return (
     <article className="da-card">
       <ArtifactThumb a={a} href={href} />
@@ -56,14 +74,7 @@ export function ArtifactCard({ a }: { a: Artifact }) {
         <a href={href}>{a.title}</a>
       </h3>
       <p className="da-card-desc">{a.summary}</p>
-      <div className="da-row-sm">
-        {a.url ? (
-          <a href={a.url} target="_blank" rel="noopener noreferrer" className="da-btn da-btn-sm da-btn-ink">使ってみる</a>
-        ) : (
-          <span className="da-btn da-btn-sm da-btn-muted da-btn-off">公開準備中</span>
-        )}
-        <a href={href} className="da-btn da-btn-sm da-btn-line">{hasVideo ? '動画で見る' : 'くわしく見る'}</a>
-      </div>
+      <ArtifactButtons a={a} small />
     </article>
   );
 }

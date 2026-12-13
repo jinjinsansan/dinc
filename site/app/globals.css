@@ -405,6 +405,30 @@ a {
   gap: 8px;
 }
 
+.da-thumb-soon {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 900;
+}
+/* 「すぐ遊ぶ」「動画を見る」。幅が足りなければ縦に積む */
+.da-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.da-acts > * {
+  flex: 1 1 auto;
+  justify-content: center;
+  text-align: center;
+}
+
 /* ── LINE帯 ── */
 .da-line-in {
   display: flex;

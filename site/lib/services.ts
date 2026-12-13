@@ -6,6 +6,7 @@
 export type Service = { name: string; kind: string; desc: string; href: string };
 
 export const services: Service[] = [
+  { name: 'アーティファクト', kind: '小さなWebアプリ', desc: 'リンクを開けばすぐ遊べる・使えるアプリを、動画つきで公開しています。一覧はこちら。', href: '/artifacts' },
   { name: '競馬AIアプリ', kind: 'アプリ', desc: '', href: '' },
   { name: '馬物語', kind: 'Webサービス', desc: '', href: '' },
   { name: 'サラブライド', kind: 'ゲーム', desc: 'サラブレッドを育てて、レースに送り出す育成競馬ゲーム。', href: '' },

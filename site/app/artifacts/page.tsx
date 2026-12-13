@@ -6,7 +6,7 @@ import { counts, getArtifacts, getCategories } from '@/lib/artifacts';
 
 export const metadata: Metadata = {
   title: 'アプリ一覧 | 合同会社D',
-  description: '合同会社Dが作った、ブラウザでそのまま動く小さなWebアプリの一覧。ひとつずつ動画で解説しています。',
+  description: '合同会社Dが作った、リンクを開けばそのまま使える小さなWebアプリ（アーティファクト）の一覧。ひとつずつ動画で解説しています。',
 };
 
 export default async function ArtifactsPage({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
@@ -26,7 +26,7 @@ export default async function ArtifactsPage({ searchParams }: { searchParams: Pr
             <h1 className="da-disp da-h1">アプリ一覧</h1>
           </div>
           <p style={{ margin: 0, maxWidth: '40em', fontWeight: 500 }}>
-            ブラウザでそのまま動く小さなWebアプリを、ひとつずつ動画で解説しています。
+            リンクを開けばそのまま使えます。Claudeのアカウントがあれば、ログインして「複製」を押すと自分用にコピーでき、チャットで好きに作り変えられます。
             <span className="da-pix" style={{ display: 'block', marginTop: 6, color: 'var(--sub)' }}>アプリ {c.artifacts}件 ・ 解説動画 {c.videos}本</span>
           </p>
           <nav aria-label="分野で絞り込む" className="da-filter">

@@ -121,7 +121,7 @@ export function Services() {
                   {s.desc && <span className="dt-service-desc">{s.desc}</span>}
                 </span>
                 {s.href && (
-                  <span aria-hidden="true" className="dt-service-go">↗</span>
+                  <span aria-hidden="true" className="dt-service-go">{isExternal(s.href) ? '↗' : '→'}</span>
                 )}
               </>
             );
@@ -222,6 +222,7 @@ export function Community() {
 
 /* 6. 発信（YouTubeはチャンネルへのリンク1本だけ） */
 const mediaLinks = [
+  { label: 'アプリ一覧', href: '/artifacts' },
   { label: '記事一覧', href: '/articles' },
   { label: 'OSS集', href: '/oss' },
   { label: 'タイプ診断', href: '/shindan' },

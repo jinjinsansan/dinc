@@ -1,14 +1,16 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { SubPage } from '@/components/SubPage';
-import { ArtifactCard, ArtifactThumb } from '@/components/ArtifactCard';
+import { ArtifactButtons, ArtifactCard, ArtifactThumb } from '@/components/ArtifactCard';
 import { LineCta } from '@/components/LineCta';
 import { VideoEmbed } from '@/components/VideoEmbed';
-import { artifacts, episodeNo, formatDate, getArtifact, getArtifacts, statusLabel, youtubeId } from '@/lib/artifacts';
+import { artifacts, episodeNo, getArtifact, getArtifacts, statusLabel, videoOf } from '@/lib/artifacts';
 
 type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
+// 動画の公開時刻（publishAt）を過ぎたら表示が切り替わるよう、5分ごとに作り直す
+export const revalidate = 300;
 
 export function generateStaticParams() {
   return artifacts.map((a) => ({ slug: a.slug }));
@@ -20,14 +22,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${a.title} | 合同会社D`,
     description: a.summary,
-    openGraph: { title: a.title, description: a.summary, type: 'article', publishedTime: a.date },
+    openGraph: { title: a.title, description: a.summary, type: 'article' },
   };
 }
 
 export default async function ArtifactPage({ params }: Props) {
   const a = getArtifact((await params).slug);
   if (!a) notFound();
-  const id = youtubeId(a.youtube);
+  const v = videoOf(a);
   const others = getArtifacts().filter((o) => o.slug !== a.slug).slice(0, 3);
 
   return (
@@ -36,25 +38,19 @@ export default async function ArtifactPage({ params }: Props) {
         <div style={{ maxWidth: 860, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 24 }}>
           <a href="/artifacts" className="da-link" style={{ alignSelf: 'flex-start', minHeight: 44, display: 'inline-flex', alignItems: 'center' }}>← アプリ一覧</a>
           <div className="da-chips" style={{ alignItems: 'center' }}>
-            <span className="da-pix" style={{ fontSize: 15, marginRight: 6 }}>{episodeNo(a)}　{formatDate(a.date)}</span>
+            <span className="da-pix" style={{ fontSize: 15, marginRight: 6 }}>{episodeNo(a)}</span>
             <span className="da-chip">{a.category}</span>
             <span className="da-chip da-chip-ink">{statusLabel(a)}</span>
           </div>
           <h1 className="da-disp da-h1">{a.title}</h1>
           <p style={{ margin: 0, fontSize: 17, fontWeight: 500 }}>{a.summary}</p>
 
-          {id ? <VideoEmbed id={id} title={a.title} /> : <ArtifactThumb a={a} />}
+          {v.state === 'public' ? <VideoEmbed id={v.id} title={a.title} /> : <ArtifactThumb a={a} />}
 
-          <div className="da-row">
-            {a.url ? (
-              <a href={a.url} target="_blank" rel="noopener noreferrer" className="da-btn da-btn-ink">このアプリを使ってみる</a>
-            ) : (
-              <span className="da-btn da-btn-muted da-btn-off">アプリは公開準備中です</span>
-            )}
-            {id && (
-              <a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer" className="da-btn da-btn-line">YouTubeで見る</a>
-            )}
-          </div>
+          <ArtifactButtons a={a} />
+          <p style={{ margin: 0, fontSize: 15, color: 'var(--sub)' }}>
+            リンクを開けばそのまま使えます。Claudeのアカウントがあれば、ログインして「複製」を押すと自分用にコピーでき、チャットで好きに作り変えられます。
+          </p>
 
           {a.points && a.points.length > 0 && (
             <section className="da-box">

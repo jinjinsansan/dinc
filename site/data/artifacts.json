@@ -1,0 +1,6 @@
+[
+  { "no": 4, "slug": "hanko-1byo", "title": "はんこ1秒", "summary": "名前を入れるだけで、朱肉で押したような電子はんこの画像ができます。", "category": "ツール", "url": "https://claude.ai/artifact/KypVBQNgH63PjEjYBAzCvM", "youtube": "", "publishAt": "" },
+  { "no": 3, "slug": "line-talk-maker", "title": "LINEトークメイカー", "summary": "漫画や動画、資料づくりに使える、LINE風のトーク画面を作って画像にできるツールです。", "category": "ツール", "url": "https://claude.ai/artifact/3YqqZ6FZDmBYZZEKqvPW8Z", "youtube": "WME5X4c-3-k", "publishAt": "2026-12-15 20:00" },
+  { "no": 2, "slug": "fere-dash", "title": "フェレダッシュ", "summary": "フェレットが家の中を爆走する、指1本で遊べるランゲームです。", "category": "ゲーム", "url": "https://claude.ai/artifact/HHyevR16jiV7454nvQ3gxt", "youtube": "CsonNwaNPuc", "publishAt": "2026-12-14 20:00", "thumb": "/thumbs/fere-dash.svg" },
+  { "no": 1, "slug": "sengiri-swipe", "title": "千切りスワイプ", "summary": "指でなぞって食材を千切りにする、切る音と手ごたえが気持ちいいミニゲームです。", "category": "ゲーム", "url": "https://claude.ai/artifact/UajGSTdWFBLwUKmLYxNWpW", "youtube": "mKeozWWtY4Y", "publishAt": "2026-12-13 20:00" }
+]
