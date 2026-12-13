@@ -67,7 +67,7 @@ export default async function ArtifactPage({ params }: Props) {
             </section>
           )}
 
-          <LineCta url={a.line} title="このアプリの作り方を、|LINEで受け取る。" />
+          <LineCta url={a.line} />
 
           {a.body && a.body.length > 0 && (
             <section>

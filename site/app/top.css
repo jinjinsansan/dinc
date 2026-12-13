@@ -452,6 +452,24 @@ body:has(.dt) {
   flex: 0 0 auto;
   gap: 16px;
 }
+.dt-band-actions {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.dt-band-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #f4f3ef;
+  text-underline-offset: 4px;
+}
 
 /* ── 発信 ── */
 .dt-media-in {

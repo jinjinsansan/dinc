@@ -15,15 +15,15 @@ export const navLinks: NavLink[] = [
 // 空のあいだはリンクにしない。URLは要確認。
 export const youtubeChannel = '';
 
-// LINE公式アカウントへの誘導（components/LineCta.tsx）。
-// url に友だち追加URL（https://lin.ee/… の形）を入れるとボタンが有効になる。空のあいだは「準備中」表示。
+// 合同会社D 公式LINE（@918pdisp）への誘導。トップの「育成・コミュニティ」と、アプリ一覧・個別ページ（components/LineCta.tsx）で使う。
+// 「個人開発の仲間とつながる入口」として案内する（特典や料金の話はしない）。url を空にすると「準備中」表示になる。
 // アーティファクトごとに別のURLを使いたいときは、lib/artifacts.ts の各項目の line に入れる（そちらが優先）。
 export const line = {
-  url: '',
-  title: '作り方は、|まるごと|持って帰れる。',
-  body: '動画で紹介したアプリのプロンプトと手順書を、LINEで無料でお届けします。いつでもブロックできます。',
-  button: 'LINEで受け取る',
-  steps: ['アプリを触ってみる', '動画で、作り方の流れを見る', 'LINEのプロンプトで、自分でもつくる'],
+  url: 'https://lin.ee/S74xWN0',
+  title: '個人開発の仲間と、|LINEでつながる。',
+  body: '合同会社Dの公式LINEです。同じようにAIでつくっている人と、進捗や悩みを分けあう入口にしてください。新しいアプリや動画のお知らせも届きます。いつでもブロックできます。',
+  button: 'LINEで仲間とつながる',
+  steps: ['アプリを触ってみる', '動画で、作り方の流れを見る', 'LINEで、つくる仲間とつながる'],
 };
 
 export type CompanyRow = { k: string; kj: string; v: string; href?: string };

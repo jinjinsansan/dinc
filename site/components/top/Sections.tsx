@@ -1,7 +1,7 @@
 // トップページ「D は、つくる側に立つ。」の各セクション。
 // 仕様は design_handoff_d_top/README.md。スタイルは app/top.css（dt- で始まるクラス）。
 
-import { company, contactTopics, news, youtubeChannel } from '@/lib/data';
+import { company, contactTopics, line, news, youtubeChannel } from '@/lib/data';
 import { services } from '@/lib/services';
 import { getAllArticles } from '@/lib/articles';
 
@@ -150,7 +150,7 @@ const learn = [
 ];
 const steps = [
   { no: '1', t: '読む・見る', d: '無料の記事とYouTubeで、つくる流れにふれる。' },
-  { no: '2', t: '参加する', d: '同じようにつくる人たちの輪に入る。' },
+  { no: '2', t: '参加する', d: '公式LINEから、同じようにつくる人たちの輪に入る。' },
   { no: '3', t: '一緒につくる', d: 'D のサービス開発に加わる。' },
 ];
 
@@ -195,17 +195,25 @@ export function Community() {
         </div>
         <div className="dt-band dt-ink">
           <p className="dt-band-text">
-            仲間と進捗や悩みを分けあえる場所です。力が合えば、D のサービスづくりに一緒に加わることもできます。
+            仲間と進捗や悩みを分けあえる場所です。力が合えば、D のサービスづくりに一緒に加わることもできます。入口は、合同会社Dの公式LINEです。
           </p>
           <div className="dt-count">
             <span className="dt-count-label">参加者数</span>
             {/* 数値が決まるまで空欄のまま */}
             <span className="dt-count-box" role="img" aria-label="参加者数（未記入）" />
           </div>
-          <a href="#contact" className="dt-btn dt-btn-signal">
-            <span>参加について聞いてみる</span>
-            <span aria-hidden="true">→</span>
-          </a>
+          <div className="dt-band-actions">
+            {line.url && (
+              <a href={line.url} target="_blank" rel="noopener noreferrer" className="dt-btn dt-btn-signal">
+                <span>{line.button}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            <a href="#contact" className={line.url ? 'dt-band-sub' : 'dt-btn dt-btn-signal'}>
+              <span>参加について聞いてみる</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
